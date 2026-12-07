@@ -68,7 +68,7 @@ const MONTHS_ES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep'
 
 /** "2026-03-08" -> "8 mar 2026". */
 function displayDateEs(iso: string): string {
-    const m = /^(d{4})-(d{2})-(d{2})/.exec(iso || '');
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
     if (!m) return iso || '';
     return `${Number(m[3])} ${MONTHS_ES[Number(m[2]) - 1]} ${m[1]}`;
 }

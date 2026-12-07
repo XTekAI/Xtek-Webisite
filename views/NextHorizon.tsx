@@ -305,7 +305,7 @@ const NextHorizon: React.FC = () => {
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up [animation-delay:600ms]">
                         <MagnetizeButton
                             onClick={(e) => handleSmoothScroll(e, 'quote')}
-                            className="w-full sm:w-auto px-10 py-5 bg-primary-light text-white font-bold text-lg rounded-full hover:bg-secondary hover:scale-105 transition-all shadow-lg shadow-primary-light/20 flex items-center justify-center gap-2 border-none h-auto"
+                            className="w-full sm:w-auto !whitespace-normal px-10 py-5 bg-primary-light text-white font-bold text-lg rounded-full hover:bg-secondary hover:scale-105 transition-all shadow-lg shadow-primary-light/20 flex items-center justify-center gap-2 border-none h-auto"
                         >
                             {c.schedule}
                         </MagnetizeButton>
@@ -538,7 +538,7 @@ const NextHorizon: React.FC = () => {
                     </p>
                     <MagnetizeButton
                         onClick={(e) => handleSmoothScroll(e, 'quote')}
-                        className="px-12 py-5 bg-primary-light text-white rounded-full text-xl font-bold hover:bg-secondary hover:scale-105 transition-all shadow-2xl shadow-primary-light/20 border-none h-auto"
+                        className="max-w-full !whitespace-normal px-8 sm:px-12 py-5 bg-primary-light text-white rounded-full text-lg sm:text-xl font-bold hover:bg-secondary hover:scale-105 transition-all shadow-2xl shadow-primary-light/20 border-none h-auto"
                     >
                         {c.schedule}
                     </MagnetizeButton>

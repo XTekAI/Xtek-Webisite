@@ -29,10 +29,12 @@ const LanguageToggle: React.FC<{ className?: string }> = ({ className = '' }) =>
         main.classList.add('lang-fade-out');
         window.setTimeout(() => {
             setLang(next);
-            requestAnimationFrame(() => {
-                main.classList.remove('lang-fade-out');
+            // A timer rather than requestAnimationFrame: rAF does not run in background tabs, which
+            // would leave the page faded out. The short delay lets React paint the new language first.
+            window.setTimeout(() => {
+                document.querySelectorAll('main.lang-fade-out').forEach((el) => el.classList.remove('lang-fade-out'));
                 busy.current = false;
-            });
+            }, 40);
         }, FADE_MS);
     };
 
