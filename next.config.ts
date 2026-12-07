@@ -11,6 +11,25 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Link headers (RFC 8288) on every page, so agents find the site's machine-readable resources.
+  async headers() {
+    return [
+      {
+        source: "/((?!api/|_next/).*)",
+        headers: [
+          {
+            key: "Link",
+            value: [
+              '</llms.txt>; rel="describedby"; type="text/plain"',
+              '</.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/json"',
+              '</.well-known/agent-skills/index.json>; rel="describedby"; type="application/json"',
+              '</sitemap.xml>; rel="sitemap"; type="application/xml"',
+            ].join(", "),
+          },
+        ],
+      },
+    ];
+  },
   // Agent discovery files live under /.well-known/ (RFC 8615). They are served by route handlers in
   // app/api/well-known/, because Next does not route folders whose names start with a dot.
   async rewrites() {
@@ -18,6 +37,8 @@ const nextConfig: NextConfig = {
       { source: "/.well-known/agent-skills/index.json", destination: "/api/well-known/agent-skills-index" },
       { source: "/.well-known/agent-skills/xtek-ai-services/SKILL.md", destination: "/api/well-known/agent-skill" },
       { source: "/.well-known/search", destination: "/api/well-known/search" },
+      { source: "/.well-known/ai-catalog.json", destination: "/api/well-known/ai-catalog" },
+      { source: "/.well-known/poppy.json", destination: "/api/well-known/poppy" },
     ];
   },
   // Off-topic blog posts removed on 2026-11-23. Send their old URLs to the closest page.

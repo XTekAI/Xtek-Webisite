@@ -17,6 +17,7 @@ import {
   organizationJsonLd,
   websiteJsonLd,
 } from "../lib/seo";
+import { AGENT_SEARCH } from "../lib/agentDiscovery";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -63,6 +64,13 @@ export const metadata: Metadata = {
       { url: "/icon-512.png?v=2026", type: "image/png", sizes: "512x512" },
     ],
     apple: [{ url: "/apple-touch-icon.png?v=2026", sizes: "180x180" }],
+  },
+  // Search for agents: tells AI agents to use the site search instead of crawling (lib/agentDiscovery.ts).
+  other: {
+    "agent:instructions": AGENT_SEARCH.instructions,
+    "agent:endpoint": AGENT_SEARCH.endpoint,
+    "agent:method": AGENT_SEARCH.method,
+    "agent:documentation": AGENT_SEARCH.documentation,
   },
   // Pages override these through buildMetadata() in lib/seo.ts.
   openGraph: {
