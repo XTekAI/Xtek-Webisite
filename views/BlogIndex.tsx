@@ -17,9 +17,16 @@ import { submitLead } from '../lib/submitLead';
 const BlogIndex: React.FC = () => {
     // @ts-ignore
     const { t, lang } = useLanguage();
-    const posts = getAllPosts();
+    const posts = getAllPosts(lang);
 
     const [newsletterData, setNewsletterData] = useState({ name: '', email: '', preferredLanguage: lang });
+    // The preferred language follows the site language when the visitor switches it (the saved choice
+    // only applies after the first render).
+    const [formLang, setFormLang] = useState(lang);
+    if (formLang !== lang) {
+        setFormLang(lang);
+        setNewsletterData((prev) => ({ ...prev, preferredLanguage: lang }));
+    }
     const [submitted, setSubmitted] = useState(false);
     const [consentChecked, setConsentChecked] = useState(false);
     const [consentError, setConsentError] = useState(false);
@@ -99,8 +106,8 @@ const BlogIndex: React.FC = () => {
                                 </div>
                             </div>
                             <div className="p-8 flex flex-col flex-grow">
-                                <div className="text-primary-light text-xs font-bold mb-4 uppercase tracking-widest">{post.date} • {post.readingTime}</div>
-                                <h3 className="text-2xl font-bold mb-4 leading-tight group-hover:text-accent transition-colors">{post.title}</h3>
+                                <div className="text-primary-light text-xs font-bold mb-4 uppercase tracking-widest">{post.dateLabel} • {post.readingTime}</div>
+                                <h3 lang={post.lang} className="text-2xl font-bold mb-4 leading-tight group-hover:text-accent transition-colors">{post.title}</h3>
                                 <p className="text-white/60 mb-6 line-clamp-3 text-sm">{post.excerpt || post.content.substring(0, 100)}...</p>
                                 <div className="mt-auto pt-6 border-t border-white/5">
                                     <Link href={`/blog/${post.slug}`}
@@ -123,9 +130,9 @@ const BlogIndex: React.FC = () => {
                     <h3 className="text-2xl font-bold mb-6">{t.blog.newsletter_title}</h3>
                     {submitted ? (
                         <div className="animate-fade-in">
-                            <p className="text-primary-light font-bold mb-2">¡Gracias por suscribirte!</p>
+                            <p className="text-primary-light font-bold mb-2">{t.blog.thanks}</p>
                             <button onClick={() => setSubmitted(false)} className="text-white/40 text-xs hover:text-white underline">
-                                Enviar otro
+                                {t.blog.send_another}
                             </button>
                         </div>
                     ) : (

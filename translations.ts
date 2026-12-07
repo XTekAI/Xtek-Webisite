@@ -354,6 +354,13 @@ export const translations = {
       not_found: "Post Not Found",
       return_blog: "Return to Blog",
       english_only: "",
+      back_list: "Back to Blog List",
+      thanks: "Thanks for subscribing!",
+      send_another: "Send another",
+      help_before: "Need help putting this into practice? Explore our",
+      help_platform: "Next Horizon platform",
+      help_middle: "or find an AI automation agency near you:",
+      help_or: ", or ",
       posts: []
     }
   },
@@ -711,6 +718,13 @@ export const translations = {
       not_found: "Artículo no encontrado",
       return_blog: "Volver al blog",
       english_only: "Este artículo está disponible solo en inglés por ahora.",
+      back_list: "Volver a la lista del blog",
+      thanks: "¡Gracias por suscribirte!",
+      send_another: "Enviar otro",
+      help_before: "¿Necesitas ayuda para ponerlo en práctica? Conoce nuestra",
+      help_platform: "plataforma Next Horizon",
+      help_middle: "o encuentra una agencia de automatización con IA cerca de ti:",
+      help_or: " o ",
       posts: []
     }
   }

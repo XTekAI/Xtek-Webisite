@@ -24,11 +24,18 @@ const BlogPost: React.FC = () => {
     const params = useParams<{ slug: string }>();
     const slug = params?.slug;
     const router = useRouter();
-    const post = getPostBySlug(slug || '');
     // @ts-ignore
     const { t, lang } = useLanguage();
+    const post = getPostBySlug(slug || '', lang);
 
     const [newsletterData, setNewsletterData] = useState({ name: '', email: '', preferredLanguage: lang });
+    // The preferred language follows the site language when the visitor switches it (the saved choice
+    // only applies after the first render).
+    const [formLang, setFormLang] = useState(lang);
+    if (formLang !== lang) {
+        setFormLang(lang);
+        setNewsletterData((prev) => ({ ...prev, preferredLanguage: lang }));
+    }
     const [submitted, setSubmitted] = useState(false);
     const [consentChecked, setConsentChecked] = useState(false);
     const [consentError, setConsentError] = useState(false);
@@ -45,8 +52,8 @@ const BlogPost: React.FC = () => {
     if (!post) {
         return (
             <div className="pt-40 pb-24 px-6 min-h-screen text-center">
-                <h1 className="text-4xl font-bold mb-4">Post Not Found</h1>
-                <Link href="/blog" className="text-primary-light hover:underline">Return to Blog</Link>
+                <h1 className="text-4xl font-bold mb-4">{t.blog.not_found}</h1>
+                <Link href="/blog" className="text-primary-light hover:underline">{t.blog.return_blog}</Link>
             </div>
         );
     }
@@ -102,7 +109,7 @@ const BlogPost: React.FC = () => {
                     <svg className="w-5 h-5 transition-transform group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                     </svg>
-                    Back to Blog List
+                    {t.blog.back_list}
                 </Link>
 
                 <div className="glass rounded-[40px] overflow-hidden border border-white/5 p-8 md:p-12 mb-12">
@@ -111,13 +118,16 @@ const BlogPost: React.FC = () => {
                             <span key={tag} className="px-3 py-1 bg-primary-light/20 text-primary-light rounded-full text-xs font-bold uppercase tracking-widest">{tag}</span>
                         ))}
                     </div>
-                    <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">{post.title}</h1>
+                    {lang === 'es' && post.lang === 'en' && (
+                        <p className="mb-6 text-sm text-white/60 italic">{t.blog.english_only}</p>
+                    )}
+                    <h1 lang={post.lang} className="text-4xl md:text-6xl font-bold mb-6 leading-tight">{post.title}</h1>
                     <div className="flex items-center gap-4 text-white/40 text-sm font-bold uppercase tracking-widest mb-12 pb-12 border-b border-white/10">
-                        <time dateTime={toIsoDate(post.date)}>{post.date}</time>
+                        <time dateTime={toIsoDate(post.date)}>{post.dateLabel}</time>
                         <span>•</span>
                         <span>{post.readingTime}</span>
                         <span>•</span>
-                        <span>By Xtek Team</span>
+                        <span>{t.blog.by}</span>
                     </div>
 
                     {post.featuredImage && (
@@ -134,14 +144,14 @@ const BlogPost: React.FC = () => {
                         </div>
                     )}
 
-                    <div className="blog-body mb-4" dangerouslySetInnerHTML={{ __html: post.content }}></div>
+                    <div lang={post.lang} className="blog-body mb-4" dangerouslySetInnerHTML={{ __html: post.content }}></div>
                 </div>
 
                 {/* Related articles + service links (internal linking) */}
                 <section aria-labelledby="related-heading" className="mb-16">
-                    <h2 id="related-heading" className="text-2xl font-bold mb-6">Related Articles</h2>
+                    <h2 id="related-heading" className="text-2xl font-bold mb-6">{t.blog.related}</h2>
                     <ul className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        {getRelatedPosts(post.slug, 3).map((related) => (
+                        {getRelatedPosts(post.slug, 3, lang).map((related) => (
                             <li key={related.slug}>
                                 <Link
                                     href={`/blog/${related.slug}`}
@@ -154,12 +164,12 @@ const BlogPost: React.FC = () => {
                         ))}
                     </ul>
                     <p className="mt-8 text-white/50 text-sm leading-relaxed">
-                        Need help putting this into practice? Explore our{' '}
-                        <Link href="/next-horizon" className="text-primary-light underline underline-offset-2 hover:text-white">Next Horizon platform</Link>
-                        {' '}or find an AI automation agency near you:{' '}
+                        {t.blog.help_before}{' '}
+                        <Link href="/next-horizon" className="text-primary-light underline underline-offset-2 hover:text-white">{t.blog.help_platform}</Link>
+                        {' '}{t.blog.help_middle}{' '}
                         {serviceAreas.map((area, i) => (
                             <React.Fragment key={area.id}>
-                                {i > 0 && (i === serviceAreas.length - 1 ? ', or ' : ', ')}
+                                {i > 0 && (i === serviceAreas.length - 1 ? t.blog.help_or : ', ')}
                                 <Link href={`/service-areas/${area.id}`} className="text-primary-light underline underline-offset-2 hover:text-white">{area.name}</Link>
                             </React.Fragment>
                         ))}
@@ -173,9 +183,9 @@ const BlogPost: React.FC = () => {
                     <h3 className="text-2xl font-bold mb-6">{t.blog.newsletter_title}</h3>
                     {submitted ? (
                         <div className="animate-fade-in">
-                            <p className="text-primary-light font-bold mb-2">¡Gracias por suscribirte!</p>
+                            <p className="text-primary-light font-bold mb-2">{t.blog.thanks}</p>
                             <button onClick={() => setSubmitted(false)} className="text-white/40 text-xs hover:text-white underline">
-                                Enviar otro
+                                {t.blog.send_another}
                             </button>
                         </div>
                     ) : (

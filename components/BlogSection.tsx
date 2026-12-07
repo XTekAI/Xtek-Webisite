@@ -9,8 +9,8 @@ import { getAllPosts } from '../lib/blogLoader';
 
 const BlogSection: React.FC = () => {
     // @ts-ignore
-    const { t } = useLanguage();
-    const posts = getAllPosts();
+    const { t, lang } = useLanguage();
+    const posts = getAllPosts(lang);
 
     return (
         <section id="blog" className="py-24 px-6 relative">
@@ -42,8 +42,8 @@ const BlogSection: React.FC = () => {
                                 </div>
                             </div>
                             <div className="p-8 flex flex-col flex-grow">
-                                <div className="text-primary-light text-xs font-bold mb-4 uppercase tracking-widest">{post.date}</div>
-                                <h3 className="text-2xl font-bold mb-4 leading-tight !text-white group-hover:!text-accent transition-colors">{post.title}</h3>
+                                <div className="text-primary-light text-xs font-bold mb-4 uppercase tracking-widest">{post.dateLabel}</div>
+                                <h3 lang={post.lang} className="text-2xl font-bold mb-4 leading-tight !text-white group-hover:!text-accent transition-colors">{post.title}</h3>
                                 <p className="text-white/60 mb-6 text-sm">{post.excerpt || post.content.substring(0, 100)}...</p>
 
                                 <div className="mt-auto pt-6 border-t border-white/5">
