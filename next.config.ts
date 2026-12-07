@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/.well-known/agent-skills/index.json", destination: "/api/well-known/agent-skills-index" },
       { source: "/.well-known/agent-skills/xtek-ai-services/SKILL.md", destination: "/api/well-known/agent-skill" },
+      { source: "/.well-known/search", destination: "/api/well-known/search" },
     ];
   },
   // Off-topic blog posts removed on 2026-11-23. Send their old URLs to the closest page.
