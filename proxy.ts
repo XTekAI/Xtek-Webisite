@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { MARKDOWN_LOOP_HEADER, MARKDOWN_PATH_HEADER, MARKDOWN_ROUTE, prefersMarkdown } from './lib/markdownNegotiation';
 
 // The Meta Ads funnel lives only on landing.xtekai.com, and visitors there must not reach the main site.
 //  - On the main site (xtekai.com / www): the landing and its legal copies are sent to the subdomain,
@@ -27,15 +28,35 @@ export function proxy(request: NextRequest) {
         if (path === '/free-audit' || path === '/auditoria-gratis' || path.startsWith('/legal/')) {
             return NextResponse.redirect(`${LANDING_ORIGIN}${path}${search}`, 307);
         }
+        return markdownOrNext(request, pathname, search);
+    }
+
+    if (LANDING_HOSTS.has(hostname)) {
+        if (!LANDING_PAGES.has(path)) {
+            const proto = request.headers.get('x-forwarded-proto') ?? request.nextUrl.protocol.replace(':', '');
+            return NextResponse.redirect(`${proto}://${host}${LEGAL_COPIES[path] ?? '/'}${search}`, 307);
+        }
         return NextResponse.next();
     }
 
-    if (LANDING_HOSTS.has(hostname) && !LANDING_PAGES.has(path)) {
-        const proto = request.headers.get('x-forwarded-proto') ?? request.nextUrl.protocol.replace(':', '');
-        return NextResponse.redirect(`${proto}://${host}${LEGAL_COPIES[path] ?? '/'}${search}`, 307);
-    }
+    // Other hosts (localhost, Vercel preview URLs) behave like the main site.
+    return markdownOrNext(request, pathname, search);
+}
 
-    return NextResponse.next();
+// Markdown for agents (main site only): a request that prefers text/markdown gets the same page as
+// Markdown, at the same URL. Browsers never ask for it, so they always get the normal HTML.
+function markdownOrNext(request: NextRequest, pathname: string, search: string) {
+    if (request.headers.has(MARKDOWN_LOOP_HEADER) || !prefersMarkdown(request.headers.get('accept'))) {
+        return NextResponse.next();
+    }
+    const url = request.nextUrl.clone();
+    url.pathname = MARKDOWN_ROUTE;
+    // The query keeps each page's rewrite URL distinct. The route handler does not see a query string
+    // added by a rewrite, though, so it reads the page path from a header.
+    url.search = `?path=${encodeURIComponent(pathname + search)}`;
+    const headers = new Headers(request.headers);
+    headers.set(MARKDOWN_PATH_HEADER, pathname + search);
+    return NextResponse.rewrite(url, { request: { headers } });
 }
 
 export const config = {
