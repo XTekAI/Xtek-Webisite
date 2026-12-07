@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { ChevronDown } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 import { PHONE_COUNTRIES, formatPhoneDisplay, getPhoneCountry, sanitizePhoneDigits } from '../lib/formValidation';
 
 /**
@@ -9,6 +10,12 @@ import { PHONE_COUNTRIES, formatPhoneDisplay, getPhoneCountry, sanitizePhoneDigi
  * open, the native list shows each country's name. The input only accepts digits; the parent keeps the
  * country id and the national digits, and sends toE164(digits, country).
  */
+/** Spanish country names; the rest are spelled the same in both languages. */
+const COUNTRY_ES: Record<string, string> = {
+    US: 'Estados Unidos', CA: 'Canadá', DO: 'República Dominicana', MX: 'México', PA: 'Panamá',
+    PE: 'Perú', BR: 'Brasil', ES: 'España', GB: 'Reino Unido',
+};
+
 const PhoneField: React.FC<{
     country: string;
     digits: string;
@@ -19,6 +26,7 @@ const PhoneField: React.FC<{
     required?: boolean;
     autoFocus?: boolean;
 }> = ({ country, digits, onCountryChange, onDigitsChange, inputClass, hasError, required, autoFocus }) => {
+    const { lang } = useLanguage();
     const c = getPhoneCountry(country);
     const border = hasError ? '!border-secondary' : '';
     return (
@@ -29,7 +37,7 @@ const PhoneField: React.FC<{
                 </span>
                 <ChevronDown className="w-3.5 h-3.5 text-white/60 shrink-0" />
                 <select
-                    aria-label="Country code"
+                    aria-label={lang === 'es' ? 'Código de país' : 'Country code'}
                     value={country}
                     onChange={(e) => {
                         onCountryChange(e.target.value);
@@ -39,7 +47,7 @@ const PhoneField: React.FC<{
                 >
                     {PHONE_COUNTRIES.map((p) => (
                         <option key={p.id} value={p.id} className="bg-[#00384B] text-white">
-                            {p.name} (+{p.dial})
+                            {(lang === 'es' && COUNTRY_ES[p.id]) || p.name} (+{p.dial})
                         </option>
                     ))}
                 </select>

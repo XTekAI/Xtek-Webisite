@@ -12,7 +12,7 @@ const StatCard: React.FC<{ value: string; label: string }> = ({ value, label }) 
 );
 
 const AboutUs: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   return (
     <section id="about" className="py-24 md:py-32 px-6 relative overflow-hidden bg-primary/20">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
@@ -39,7 +39,7 @@ const AboutUs: React.FC = () => {
           <div className="aspect-square glass rounded-[60px] overflow-hidden rotate-3 relative z-10">
             <Image
               src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1000"
-              alt="Business team collaborating on an automation project"
+              alt={lang === 'es' ? 'Equipo de trabajo colaborando en un proyecto de automatización' : 'Business team collaborating on an automation project'}
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover grayscale opacity-60"

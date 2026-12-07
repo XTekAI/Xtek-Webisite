@@ -8,7 +8,7 @@ import { MagnetizeButton } from './ui/magnetize-button';
 import NeuralBackground from './ui/flow-field-background';
 
 const Hero: React.FC = () => {
-  const { t, isLandingMode } = useLanguage();
+  const { t, lang, isLandingMode } = useLanguage();
   const heroContent = isLandingMode ? t.landing.hero : t.hero;
 
   return (
@@ -69,7 +69,7 @@ const Hero: React.FC = () => {
             <div className="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-transparent z-10"></div>
             <Image
               src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=2000"
-              alt="Abstract visualization of artificial intelligence powering business automation"
+              alt={lang === 'es' ? 'Visualización abstracta de la inteligencia artificial impulsando la automatización de negocios' : 'Abstract visualization of artificial intelligence powering business automation'}
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1000px"
               priority
