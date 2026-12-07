@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { industries, getIndustry } from '../../../content/industries';
 import IndustryLayout from '../../../views/industries/IndustryLayout';
+import { industriesEs } from '../../../content/es/industries';
+import { serviceAreas } from '../../../content/service-areas';
 import JsonLd from '../../../components/JsonLd';
 import { breadcrumbJsonLd, buildMetadata, faqJsonLd, industryJsonLd } from '../../../lib/seo';
 
@@ -44,7 +46,14 @@ export default async function IndustryPage({ params }: Props) {
                     ]),
                 ]}
             />
-            <IndustryLayout industry={industry} />
+            <IndustryLayout
+                industry={industry}
+                es={industriesEs[industry.slug]}
+                otherIndustries={industries
+                    .filter((i) => i.slug !== industry.slug)
+                    .map((i) => ({ slug: i.slug, short: { en: i.short, es: industriesEs[i.slug]?.short ?? i.short } }))}
+                areas={serviceAreas.map((a) => ({ id: a.id, name: a.name }))}
+            />
         </>
     );
 }
