@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Briefcase } from 'lucide-react';
 import { industries } from '../../content/industries';
+import { industriesEs } from '../../content/es/industries';
+import Bi from '../../components/Bi';
 import JsonLd from '../../components/JsonLd';
 import ContactSection from '../../components/ContactSection';
 import LiquidBackdrop from '../../components/LiquidBackdrop';
@@ -32,13 +34,15 @@ export default function IndustriesIndex() {
             <div className="relative isolate pt-32 pb-8 px-6 max-w-6xl mx-auto">
                 <LiquidBackdrop />
                 <header className="text-center mb-16">
-                    <p className="text-sm font-semibold tracking-wider text-primary-light uppercase mb-4">Industries</p>
+                    <p className="text-sm font-semibold tracking-wider text-primary-light uppercase mb-4"><Bi en="Industries" es="Industrias" /></p>
                     <h1 className="text-4xl md:text-6xl font-bold mb-6 gradient-text leading-tight">
-                        AI Automation Built for the Way Your Industry Works
+                        <Bi en="AI Automation Built for the Way Your Industry Works" es="Automatización con IA hecha a la medida de cómo funciona tu industria" />
                     </h1>
                     <p className="text-xl text-white/60 max-w-3xl mx-auto leading-relaxed">
-                        We have built booking systems, AI agents, follow-up and marketing for studios, shops, contractors and
-                        practices. Pick your industry to see what we automate and how a project works.
+                        <Bi
+                            en="We have built booking systems, AI agents, follow-up and marketing for studios, shops, contractors and practices. Pick your industry to see what we automate and how a project works."
+                            es="Hemos creado sistemas de citas, agentes de IA, seguimiento y marketing para estudios, talleres, contratistas y consultorios. Elige tu industria para ver qué automatizamos y cómo funciona un proyecto."
+                        />
                     </p>
                 </header>
 
@@ -46,20 +50,25 @@ export default function IndustriesIndex() {
                     {industries.map((i) => (
                         <Link key={i.slug} href={`/industries/${i.slug}`} className="liquid-glass p-8 flex flex-col group">
                             <span className="text-xs font-semibold tracking-wider text-primary-light uppercase mb-3 inline-flex items-center gap-2">
-                                <Briefcase className="w-4 h-4" /> Industry
+                                <Briefcase className="w-4 h-4" /> <Bi en="Industry" es="Industria" />
                             </span>
-                            <h2 className="text-2xl font-semibold mb-3 text-white group-hover:text-accent transition-colors">{i.name}</h2>
-                            <p className="text-white/60 mb-4 flex-1">{i.solutions.slice(0, 3).map((s) => s.title).join(' · ')}</p>
+                            <h2 className="text-2xl font-semibold mb-3 text-white group-hover:text-accent transition-colors"><Bi en={i.name} es={industriesEs[i.slug]?.name ?? i.name} /></h2>
+                            <p className="text-white/60 mb-4 flex-1">
+                                <Bi
+                                    en={i.solutions.slice(0, 3).map((s) => s.title).join(' · ')}
+                                    es={(industriesEs[i.slug]?.solutions ?? i.solutions).slice(0, 3).map((s) => s.title).join(' · ')}
+                                />
+                            </p>
                             <span className="text-sm text-primary-light inline-flex items-center gap-1">
-                                AI automation for {i.short.toLowerCase()} <ArrowRight className="w-4 h-4" />
+                                <Bi en={`AI automation for ${i.short.toLowerCase()}`} es={`Automatización con IA para ${(industriesEs[i.slug]?.short ?? i.short).toLowerCase()}`} /> <ArrowRight className="w-4 h-4" />
                             </span>
                         </Link>
                     ))}
                 </div>
 
                 <p className="text-center text-white/50 mt-12">
-                    Don&apos;t see your industry? Most service businesses share the same problems.{' '}
-                    <a href="#contact" className="text-primary-light underline underline-offset-2 hover:text-accent">Tell us about yours</a>.
+                    <Bi en="Don't see your industry? Most service businesses share the same problems." es="¿No ves tu industria? La mayoría de los negocios de servicios tienen los mismos problemas." />{' '}
+                    <a href="#contact" className="text-primary-light underline underline-offset-2 hover:text-accent"><Bi en="Tell us about yours" es="Cuéntanos del tuyo" /></a>.
                 </p>
             </div>
             <ContactSection />
