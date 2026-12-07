@@ -56,7 +56,7 @@ const FAQ: React.FC = () => {
         </div>
 
         <div className="text-center mt-10">
-          <Link href="/faq" className="inline-flex items-center gap-2 font-semibold text-accent hover:text-white transition-colors">
+          <Link href={lang === 'es' ? '/es/preguntas-frecuentes' : '/faq'} className="inline-flex items-center gap-2 font-semibold text-accent hover:text-white transition-colors">
             {lang === 'es' ? 'Ver todas las preguntas frecuentes' : 'See all frequently asked questions'} →
           </Link>
         </div>

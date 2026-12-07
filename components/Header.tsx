@@ -7,6 +7,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { handleSmoothScroll } from '../lib/utils';
 import { MagnetizeButton } from './ui/magnetize-button';
+import LanguageToggle from './LanguageToggle';
 import { homeHref, scrollToSection } from '../lib/navigation';
 import { services } from '../content/services';
 
@@ -162,7 +163,7 @@ const Header: React.FC = () => {
                 </>
               )}
               {link.id === 'faq' ? (
-                <Link href="/faq" className="text-sm font-medium !text-white hover:text-accent transition-colors">{link.label}</Link>
+                <Link href={lang === 'es' ? '/es/preguntas-frecuentes' : '/faq'} className="text-sm font-medium !text-white hover:text-accent transition-colors">{link.label}</Link>
               ) : (
                 <a href={`/#${link.id}`} onClick={(e) => handleNavigation(e, link.id)} className="text-sm font-medium !text-white hover:text-accent transition-colors">{link.label}</a>
               )}
@@ -179,16 +180,17 @@ const Header: React.FC = () => {
                   <a key={link.id} href={`/#${link.id}`} onClick={(e) => handleNavigation(e, link.id)} className="px-4 py-2 text-sm text-white/80 hover:text-accent hover:bg-white/5 transition-colors">{link.label}</a>
                 ))}
                 <div className="h-px bg-white/10 my-2 mx-4"></div>
-                <span className="px-4 pb-1 text-[10px] font-bold tracking-widest text-white/40 uppercase">Service Areas</span>
-                <Link href="/service-areas" className="px-4 py-2 text-sm text-white/80 hover:text-accent hover:bg-white/5 transition-colors">All service areas</Link>
-                <Link href="/industries" className="px-4 py-2 text-sm text-white/80 hover:text-accent hover:bg-white/5 transition-colors">Industries we serve</Link>
-                <Link href="/solutions" className="px-4 py-2 text-sm text-white/80 hover:text-accent hover:bg-white/5 transition-colors">All solutions</Link>
+                <span className="px-4 pb-1 text-[10px] font-bold tracking-widest text-white/40 uppercase">{t.nav.areas_heading}</span>
+                <Link href="/service-areas" className="px-4 py-2 text-sm text-white/80 hover:text-accent hover:bg-white/5 transition-colors">{t.nav.all_areas}</Link>
+                <Link href="/industries" className="px-4 py-2 text-sm text-white/80 hover:text-accent hover:bg-white/5 transition-colors">{t.nav.industries}</Link>
+                <Link href="/solutions" className="px-4 py-2 text-sm text-white/80 hover:text-accent hover:bg-white/5 transition-colors">{t.nav.all_solutions}</Link>
               </div>
             </div>
           </div>
         </nav>
 
-        <div className="flex items-center gap-4 relative z-[110]">
+        <div className="flex items-center gap-3 sm:gap-4 relative z-[110]">
+          <LanguageToggle />
           <MagnetizeButton
             onClick={(e) => handleNavigation(e, 'contact')}
             className="hidden sm:inline-flex text-sm font-semibold px-6 py-2.5 bg-primary-light hover:bg-secondary text-white transition-all duration-300 rounded-full border-none h-auto"
@@ -200,7 +202,7 @@ const Header: React.FC = () => {
           <button
             className="xl:hidden p-2.5 -mr-2.5 text-white relative z-[110]"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={isMenuOpen ? (lang === 'es' ? 'Cerrar menú' : 'Close menu') : (lang === 'es' ? 'Abrir menú' : 'Open menu')}
           >
             {isMenuOpen ? (
               <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
@@ -278,7 +280,7 @@ const Header: React.FC = () => {
                   </div>
                 </div>
               ) : link.id === 'faq' ? (
-                <Link href="/faq" onClick={closeMenuClean} className={mobileRowClass}>
+                <Link href={lang === 'es' ? '/es/preguntas-frecuentes' : '/faq'} onClick={closeMenuClean} className={mobileRowClass}>
                   {link.label}
                   <span className="text-white/30">›</span>
                 </Link>
@@ -302,12 +304,12 @@ const Header: React.FC = () => {
           ))}
         </nav>
 
-        <p className="mt-7 mb-3 text-[11px] font-bold tracking-widest text-white/40 uppercase">Service Areas</p>
+        <p className="mt-7 mb-3 text-[11px] font-bold tracking-widest text-white/40 uppercase">{t.nav.areas_heading}</p>
         <div className="flex flex-wrap gap-2">
           {[
-            ['/service-areas', 'All service areas'],
-            ['/industries', 'Industries we serve'],
-            ['/solutions', 'All solutions'],
+            ['/service-areas', t.nav.all_areas],
+            ['/industries', t.nav.industries],
+            ['/solutions', t.nav.all_solutions],
           ].map(([href, label]) => (
             <Link key={href} href={href} onClick={closeMenuClean} className="px-4 py-2 rounded-full border border-white/15 text-sm !text-white/80 hover:border-primary-light">
               {label}
