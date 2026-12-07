@@ -11,6 +11,14 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  // Agent discovery files live under /.well-known/ (RFC 8615). They are served by route handlers in
+  // app/api/well-known/, because Next does not route folders whose names start with a dot.
+  async rewrites() {
+    return [
+      { source: "/.well-known/agent-skills/index.json", destination: "/api/well-known/agent-skills-index" },
+      { source: "/.well-known/agent-skills/xtek-ai-services/SKILL.md", destination: "/api/well-known/agent-skill" },
+    ];
+  },
   // Off-topic blog posts removed on 2026-11-23. Send their old URLs to the closest page.
   async redirects() {
     const removed: Record<string, string> = {
