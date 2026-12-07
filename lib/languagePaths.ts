@@ -7,7 +7,7 @@ export type SiteLanguage = 'en' | 'es';
  * Pages that exist as two URLs, one per language (FAQ and legal pages). On these the URL decides the
  * language, and the language toggle moves to the other URL instead of translating in place.
  */
-const PAIRS: [en: string, es: string][] = [
+export const LANGUAGE_PAIRS: [en: string, es: string][] = [
     ['/faq', '/es/preguntas-frecuentes'],
     [LEGAL_PATHS.en.privacy, LEGAL_PATHS.es.privacy],
     [LEGAL_PATHS.en.terms, LEGAL_PATHS.es.terms],
@@ -16,7 +16,7 @@ const PAIRS: [en: string, es: string][] = [
 
 /** The language a URL is fixed to, or null when the page follows the visitor's choice. */
 export function fixedLanguageFor(pathname: string): SiteLanguage | null {
-    for (const [en, es] of PAIRS) {
+    for (const [en, es] of LANGUAGE_PAIRS) {
         if (pathname === en) return 'en';
         if (pathname === es) return 'es';
     }
@@ -28,7 +28,7 @@ export function fixedLanguageFor(pathname: string): SiteLanguage | null {
 
 /** The same page in the other language, for pages that have one URL per language. */
 export function counterpartPath(pathname: string, target: SiteLanguage): string | null {
-    for (const [en, es] of PAIRS) {
+    for (const [en, es] of LANGUAGE_PAIRS) {
         if (pathname === en || pathname === es) return target === 'en' ? en : es;
     }
     return null;

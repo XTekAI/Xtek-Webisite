@@ -6,6 +6,15 @@ import { industries } from '../content/industries';
 import { solutions } from '../content/solutions';
 import { absoluteUrl, toIsoDate } from '../lib/seo';
 import { FAQ_LAST_UPDATED } from '../content/faq';
+import { LANGUAGE_PAIRS } from '../lib/languagePaths';
+
+/** hreflang links for pages that have one URL per language (FAQ and legal pages). */
+function languageAlternates(path: string) {
+    const pair = LANGUAGE_PAIRS.find(([en, es]) => en === path || es === path);
+    if (!pair) return undefined;
+    const [en, es] = pair;
+    return { languages: { en: absoluteUrl(en), es: absoluteUrl(es), 'x-default': absoluteUrl(en) } };
+}
 
 // Bump this when the static pages change in a meaningful way.
 const SITE_LAST_UPDATED = '2026-11-23';
@@ -46,5 +55,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: SITE_LAST_UPDATED,
     }));
 
-    return [...staticPages, ...servicePages, ...solutionPages, ...areaPages, ...industryPages, ...postPages];
+    return [...staticPages, ...servicePages, ...solutionPages, ...areaPages, ...industryPages, ...postPages].map((entry) => {
+        const alternates = languageAlternates(new URL(entry.url).pathname);
+        return alternates ? { ...entry, alternates } : entry;
+    });
 }
