@@ -1,6 +1,10 @@
 import type { Metadata } from 'next';
 import { serviceAreas } from '../../../content/service-areas';
 import ServiceAreaLayout from '../../../views/service-areas/ServiceAreaLayout';
+import { serviceAreasEs } from '../../../content/es/service-areas';
+import { services } from '../../../content/services';
+import { industries } from '../../../content/industries';
+import { industriesEs } from '../../../content/es/industries';
 import JsonLd from '../../../components/JsonLd';
 import { breadcrumbJsonLd, buildMetadata, faqJsonLd, serviceAreaJsonLd } from '../../../lib/seo';
 import { notFound } from 'next/navigation';
@@ -55,7 +59,13 @@ export default async function ServiceAreaPage({ params }: Props) {
                     ]}
                 />
             )}
-            <ServiceAreaLayout area={area} />
+            <ServiceAreaLayout
+                area={area}
+                es={serviceAreasEs[area.id]}
+                serviceNames={Object.fromEntries(services.map((sv) => [sv.slug, { en: sv.en.name, es: sv.es.name }]))}
+                otherAreas={serviceAreas.filter((a) => a.id !== area.id).map((a) => ({ id: a.id, name: a.name }))}
+                industries={industries.map((i) => ({ slug: i.slug, short: { en: i.short, es: industriesEs[i.slug]?.short ?? i.short } }))}
+            />
         </>
     );
 }
