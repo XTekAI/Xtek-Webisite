@@ -11,7 +11,11 @@ export const translations = {
       faq: "FAQ",
       contact: "Contact",
       cta: "Get Started",
-      all_services: "All services"
+      all_services: "All services",
+      areas_heading: "Service Areas",
+      all_areas: "All service areas",
+      industries: "Industries we serve",
+      all_solutions: "All solutions"
     },
     hero: {
       badge: "AI Automation & Digital Marketing Agency",
@@ -326,7 +330,11 @@ export const translations = {
       contact_title: "Contact",
       phone_label: "Phone",
       email_label: "Email",
-      rights: "All rights reserved."
+      rights: "All rights reserved.",
+      sms_terms: "SMS Terms",
+      privacy_choices: "Your Privacy Choices",
+      tagline1: "Intelligence in Action",
+      tagline2: "Global Presence"
     },
     blog: {
       badge: "Knowledge Hub",
@@ -341,6 +349,18 @@ export const translations = {
       newsletter_cta: "Subscribe Now",
       cta_title: "Ready to implement this?",
       cta_button: "Book a Consultation",
+      by: "By Xtek Team",
+      related: "Related Articles",
+      not_found: "Post Not Found",
+      return_blog: "Return to Blog",
+      english_only: "",
+      back_list: "Back to Blog List",
+      thanks: "Thanks for subscribing!",
+      send_another: "Send another",
+      help_before: "Need help putting this into practice? Explore our",
+      help_platform: "Next Horizon platform",
+      help_middle: "or find an AI automation agency near you:",
+      help_or: ", or ",
       posts: []
     }
   },
@@ -355,7 +375,11 @@ export const translations = {
       faq: "Preguntas Frecuentes",
       contact: "Contacto",
       cta: "Empezar Ahora",
-      all_services: "Ver todos los servicios"
+      all_services: "Ver todos los servicios",
+      areas_heading: "Zonas de servicio",
+      all_areas: "Todas las zonas",
+      industries: "Industrias que atendemos",
+      all_solutions: "Todas las soluciones"
     },
     hero: {
       badge: "Agencia de Automatización con IA y Marketing Digital",
@@ -670,7 +694,11 @@ export const translations = {
       contact_title: "Contacto",
       phone_label: "Teléfono",
       email_label: "Correo",
-      rights: "Todos los derechos reservados."
+      rights: "Todos los derechos reservados.",
+      sms_terms: "Términos de SMS",
+      privacy_choices: "Tus opciones de privacidad",
+      tagline1: "Inteligencia en acción",
+      tagline2: "Presencia global"
     },
     blog: {
       badge: "Centro de Conocimiento",
@@ -685,6 +713,18 @@ export const translations = {
       newsletter_cta: "Suscribirse Ahora",
       cta_title: "¿Listo para implementar esto?",
       cta_button: "Agendar Consultoría",
+      by: "Por el equipo de Xtek",
+      related: "Artículos relacionados",
+      not_found: "Artículo no encontrado",
+      return_blog: "Volver al blog",
+      english_only: "Este artículo está disponible solo en inglés por ahora.",
+      back_list: "Volver a la lista del blog",
+      thanks: "¡Gracias por suscribirte!",
+      send_another: "Enviar otro",
+      help_before: "¿Necesitas ayuda para ponerlo en práctica? Conoce nuestra",
+      help_platform: "plataforma Next Horizon",
+      help_middle: "o encuentra una agencia de automatización con IA cerca de ti:",
+      help_or: " o ",
       posts: []
     }
   }

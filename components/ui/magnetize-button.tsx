@@ -92,7 +92,9 @@ function MagnetizeButton({
                     initial={{ x: particle.x, y: particle.y }}
                     animate={particlesControl}
                     className={cn(
-                        "absolute w-1.5 h-1.5 rounded-full",
+                        // pointer-events-none: the particles scatter up to 180px around the button and must not
+                        // swallow clicks on nearby elements (e.g. the language toggle in the header).
+                        "absolute w-1.5 h-1.5 rounded-full pointer-events-none",
                         "bg-white/80",
                         "transition-opacity duration-300",
                         isAttracting ? "opacity-100" : "opacity-40"

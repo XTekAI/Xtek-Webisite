@@ -22,7 +22,8 @@ const ServiceLayer: React.FC<{
   index: number;
   href?: string;
   learnMore: string;
-}> = ({ title, description, items, icon, index, href, learnMore }) => {
+  focusLabel: string;
+}> = ({ title, description, items, icon, index, href, learnMore, focusLabel }) => {
   return (
     <div className={LAYER_CLASS} style={{ zIndex: 10 + index }}>
       <div className="max-w-4xl w-full glass rounded-3xl md:rounded-[40px] p-6 md:p-16 border-t border-white/10 shadow-2xl">
@@ -40,7 +41,7 @@ const ServiceLayer: React.FC<{
             )}
           </div>
           <div className="hidden md:block w-full md:w-1/2 bg-white/5 rounded-3xl p-8 border border-white/5">
-            <p className="text-sm font-bold uppercase tracking-widest text-primary-light mb-6">Key Focus Areas</p>
+            <p className="text-sm font-bold uppercase tracking-widest text-primary-light mb-6">{focusLabel}</p>
             <ul className="space-y-4">
               {items.map((item, i) => (
                 <li key={i} className="flex items-center gap-3 text-lg text-white/80">
@@ -57,7 +58,7 @@ const ServiceLayer: React.FC<{
 };
 
 const Services: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const mainRef = useRef<HTMLDivElement>(null);
   const layersContainerRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
@@ -201,6 +202,7 @@ const Services: React.FC = () => {
             index={0}
             href={`/services/${serviceByHomeIndex(1)?.slug}`}
             learnMore={t.services.learn_more}
+            focusLabel={lang === 'es' ? 'Áreas clave' : 'Key Focus Areas'}
             icon={<svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>}
             title={t.services.s1_title}
             description={t.services.s1_desc}
@@ -210,6 +212,7 @@ const Services: React.FC = () => {
             index={1}
             href={`/services/${serviceByHomeIndex(2)?.slug}`}
             learnMore={t.services.learn_more}
+            focusLabel={lang === 'es' ? 'Áreas clave' : 'Key Focus Areas'}
             icon={<svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>}
             title={t.services.s2_title}
             description={t.services.s2_desc}
@@ -219,6 +222,7 @@ const Services: React.FC = () => {
             index={2}
             href={`/services/${serviceByHomeIndex(3)?.slug}`}
             learnMore={t.services.learn_more}
+            focusLabel={lang === 'es' ? 'Áreas clave' : 'Key Focus Areas'}
             icon={<svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg>}
             title={t.services.s3_title}
             description={t.services.s3_desc}
@@ -228,6 +232,7 @@ const Services: React.FC = () => {
             index={3}
             href={`/services/${serviceByHomeIndex(4)?.slug}`}
             learnMore={t.services.learn_more}
+            focusLabel={lang === 'es' ? 'Áreas clave' : 'Key Focus Areas'}
             icon={<svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>}
             title={t.services.s4_title}
             description={t.services.s4_desc}
@@ -237,6 +242,7 @@ const Services: React.FC = () => {
             index={4}
             href={`/services/${serviceByHomeIndex(5)?.slug}`}
             learnMore={t.services.learn_more}
+            focusLabel={lang === 'es' ? 'Áreas clave' : 'Key Focus Areas'}
             icon={<svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>}
             title={t.services.s5_title}
             description={t.services.s5_desc}
@@ -246,6 +252,7 @@ const Services: React.FC = () => {
             index={5}
             href={`/services/${serviceByHomeIndex(6)?.slug}`}
             learnMore={t.services.learn_more}
+            focusLabel={lang === 'es' ? 'Áreas clave' : 'Key Focus Areas'}
             icon={<svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>}
             title={t.services.s6_title}
             description={t.services.s6_desc}

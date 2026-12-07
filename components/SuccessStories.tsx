@@ -39,7 +39,8 @@ const CaseStudyDetail: React.FC<{
   result: string;
   logo: string;
   tags: string[];
-}> = ({ title, client, challenge, solution, result, logo, tags }) => (
+  deepDive: string;
+}> = ({ title, client, challenge, solution, result, logo, tags, deepDive }) => (
   <div className="glass rounded-[40px] overflow-hidden mb-12 border border-white/5 group">
     <div className="grid grid-cols-1 lg:grid-cols-2">
       <div className="relative min-h-[300px] lg:min-h-[420px] overflow-hidden bg-gradient-to-br from-white/[0.06] to-primary flex items-center justify-center pb-24">
@@ -54,7 +55,7 @@ const CaseStudyDetail: React.FC<{
         </div>
       </div>
       <div className="p-8 lg:p-12">
-        <h2 className="text-primary-light font-bold uppercase tracking-widest text-xs mb-4">Deep Dive</h2>
+        <h2 className="text-primary-light font-bold uppercase tracking-widest text-xs mb-4">{deepDive}</h2>
         <h3 className="text-2xl font-bold mb-6 leading-tight !text-white">{title}</h3>
         <div className="space-y-6 text-sm">
           <div>
@@ -76,7 +77,8 @@ const CaseStudyDetail: React.FC<{
 );
 
 const SuccessStories: React.FC = () => {
-  const { t, isLandingMode } = useLanguage();
+  const { t, lang, isLandingMode } = useLanguage();
+  const deepDive = lang === 'es' ? 'A fondo' : 'Deep Dive';
   return (
     <section id="success-stories" className="py-24 md:py-32 px-6">
       <div className="max-w-7xl mx-auto">
@@ -126,6 +128,7 @@ const SuccessStories: React.FC = () => {
           {t.testimonials.detailed_cases.map((caseStudy: any, index: number) => (
             <CaseStudyDetail
               key={index}
+              deepDive={deepDive}
               title={caseStudy.title}
               client={caseStudy.client}
               challenge={caseStudy.challenge}

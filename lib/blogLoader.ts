@@ -1,5 +1,8 @@
 import storedPosts from '../content/blog/posts.json';
 import { clampDescription } from './seo';
+import { postsEs } from '../content/blog/posts-es';
+
+export type BlogLang = 'en' | 'es';
 
 const HTML_TAGS = 'a|b|i|em|strong|p|div|span|ul|ol|li|h[1-6]|blockquote|br|hr|table|thead|tbody|tr|td|th|section|article|code|pre';
 
@@ -46,6 +49,10 @@ export interface BlogPost {
     image?: string;
     seoTitle: string;
     seoDescription: string;
+    /** The date as shown to readers, in the post's language (`date` stays "Mar 08, 2026" for toIsoDate). */
+    dateLabel: string;
+    /** Language of the text. A Spanish request falls back to English when the post has no translation. */
+    lang: BlogLang;
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -55,6 +62,15 @@ function displayDate(iso: string): string {
     const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
     if (!m) return iso || '';
     return `${MONTHS[Number(m[2]) - 1]} ${m[3]}, ${m[1]}`;
+}
+
+const MONTHS_ES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+
+/** "2026-03-08" -> "8 mar 2026". */
+function displayDateEs(iso: string): string {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
+    if (!m) return iso || '';
+    return `${Number(m[3])} ${MONTHS_ES[Number(m[2]) - 1]} ${m[1]}`;
 }
 
 function readingTime(html: string): string {
@@ -73,10 +89,16 @@ const slugify = (s: string) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a
  * ids on the section titles, a Key Takeaways box and a Table of Contents (unless the article already has
  * its own), and the FAQ turned into drop-downs. Styling lives in app/globals.css (.blog-body).
  */
-function enhanceContent(html: string, takeaways?: string[]): string {
+const LABELS = {
+    en: { takeaways: 'Key Takeaways', toc: 'Table of Contents', tocAria: 'Table of contents' },
+    es: { takeaways: 'Conclusiones clave', toc: 'Índice', tocAria: 'Índice' },
+};
+
+function enhanceContent(html: string, takeaways: string[] | undefined, lang: BlogLang): string {
+    const L = LABELS[lang];
     let out = html;
-    const hasTakeaways = /Key Takeaways/i.test(out);
-    const hasToc = /Table of Contents/i.test(out);
+    const hasTakeaways = /Key Takeaways|Conclusiones clave/i.test(out);
+    const hasToc = /Table of Contents|Índice/i.test(out);
 
     // 1) ids on h2 (reused when the article already has them) + the list of sections
     const used = new Set<string>();
@@ -91,12 +113,12 @@ function enhanceContent(html: string, takeaways?: string[]): string {
             while (used.has(id)) id = `${base}-${n++}`;
         }
         used.add(id);
-        if (!/Key Takeaways|Table of Contents/i.test(text)) headings.push({ id, text });
+        if (!/Key Takeaways|Table of Contents|Conclusiones clave|Índice/i.test(text)) headings.push({ id, text });
         return existing ? match : `<h2${attrs} id="${id}">${inner}</h2>`;
     });
 
     // 2) FAQ section: each question + its answer becomes a drop-down
-    out = out.replace(/(<h2[^>]*>(?:(?!<\/h2>)[\s\S])*(?:Frequently asked questions|FAQ)(?:(?!<\/h2>)[\s\S])*<\/h2>)([\s\S]*?)(?=<h2\b|$)/i, (_m, head: string, body: string) => {
+    out = out.replace(/(<h2[^>]*>(?:(?!<\/h2>)[\s\S])*(?:Frequently asked questions|FAQ|Preguntas frecuentes)(?:(?!<\/h2>)[\s\S])*<\/h2>)([\s\S]*?)(?=<h2\b|$)/i, (_m, head: string, body: string) => {
         const converted = body.replace(
             /<h3[^>]*>([\s\S]*?)<\/h3>\s*(<p[^>]*>[\s\S]*?<\/p>)/gi,
             (_q, question: string, answer: string) => `<details class="blog-faq"><summary>${textOf(question)}</summary><div>${answer}</div></details>`,
@@ -116,11 +138,11 @@ function enhanceContent(html: string, takeaways?: string[]): string {
             const m = /^(.{3,45}?):\s+([\s\S]+)$/.exec(t.trim());
             return `<li>${m ? `<strong>${escapeHtml(m[1])}:</strong> ${escapeHtml(m[2])}` : escapeHtml(t)}</li>`;
         });
-        lead.push(`<aside class="blog-callout"><h2>Key Takeaways</h2><ul>${items.join('')}</ul></aside>`);
+        lead.push(`<aside class="blog-callout"><h2>${L.takeaways}</h2><ul>${items.join('')}</ul></aside>`);
     }
     if (!hasToc && headings.length >= 3) {
         const items = headings.map((h) => `<li><a href="#${h.id}">${escapeHtml(h.text)}</a></li>`);
-        lead.push(`<nav class="blog-callout blog-toc" aria-label="Table of contents"><h2>Table of Contents</h2><ul>${items.join('')}</ul></nav>`);
+        lead.push(`<nav class="blog-callout blog-toc" aria-label="${L.tocAria}"><h2>${L.toc}</h2><ul>${items.join('')}</ul></nav>`);
     }
     if (lead.length) {
         const firstP = /^\s*<p[\s\S]*?<\/p>/i.exec(out);
@@ -129,7 +151,12 @@ function enhanceContent(html: string, takeaways?: string[]): string {
     return out;
 }
 
-function toBlogPost(post: StoredPost): BlogPost {
+function toBlogPost(stored: StoredPost, requested: BlogLang): BlogPost {
+    const es = requested === 'es' ? postsEs[stored.slug] : undefined;
+    const lang: BlogLang = es ? 'es' : 'en';
+    const post: StoredPost = es
+        ? { ...stored, title: es.title, seoTitle: es.title, description: es.description, tags: es.tags, takeaways: es.takeaways, content: es.content }
+        : stored;
     const tags = post.tags ?? [];
     const content = normalizeHtml(post.content || '');
     const desc = post.description || '';
@@ -137,6 +164,8 @@ function toBlogPost(post: StoredPost): BlogPost {
         id: post.slug,
         slug: post.slug,
         title: post.title,
+        lang,
+        dateLabel: lang === 'es' ? displayDateEs(post.date) : displayDate(post.date),
         seoTitle: post.seoTitle || post.title,
         seoDescription: clampDescription(desc),
         date: displayDate(post.date),
@@ -147,25 +176,26 @@ function toBlogPost(post: StoredPost): BlogPost {
         desc,
         featuredImage: post.image || '',
         image: post.image || '',
-        content: enhanceContent(content, post.takeaways),
+        content: enhanceContent(content, post.takeaways, lang),
     };
 }
 
-export function getAllPosts(): BlogPost[] {
+/** All posts, newest first. With 'es', translated posts come in Spanish and the rest in English. */
+export function getAllPosts(lang: BlogLang = 'en'): BlogPost[] {
     return (storedPosts as StoredPost[])
         .slice()
         .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
-        .map(toBlogPost);
+        .map((post) => toBlogPost(post, lang));
 }
 
-export function getPostBySlug(slug: string): BlogPost | undefined {
-    const allPosts = getAllPosts();
+export function getPostBySlug(slug: string, lang: BlogLang = 'en'): BlogPost | undefined {
+    const allPosts = getAllPosts(lang);
     return allPosts.find(post => post.slug === slug);
 }
 
 /** Other posts to link from a post page: same-tag posts first, then newest. */
-export function getRelatedPosts(slug: string, limit = 3): BlogPost[] {
-    const all = getAllPosts();
+export function getRelatedPosts(slug: string, limit = 3, lang: BlogLang = 'en'): BlogPost[] {
+    const all = getAllPosts(lang);
     const current = all.find((post) => post.slug === slug);
     const others = all.filter((post) => post.slug !== slug);
     if (!current) return others.slice(0, limit);

@@ -83,6 +83,13 @@ const ContactForm: React.FC<{ source?: 'contact_form' | 'landing_contact_form' }
   const [phone, setPhone] = useState('');
   const [phoneCountry, setPhoneCountry] = useState(DEFAULT_PHONE_COUNTRY);
   const [preferredLanguage, setPreferredLanguage] = useState<string>(lang);
+  // The preferred language follows the site language when the visitor switches it (the saved choice
+  // only applies after the first render).
+  const [formLang, setFormLang] = useState(lang);
+  if (formLang !== lang) {
+    setFormLang(lang);
+    setPreferredLanguage(lang);
+  }
 
   const [error, setError] = useState('');
   const [errors, setErrors] = useState({ phone: '', email: '' });

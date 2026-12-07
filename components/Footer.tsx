@@ -133,10 +133,10 @@ const Footer: React.FC = () => {
             <h4 className="font-bold mb-6 text-sm uppercase tracking-widest text-primary-light">{t.footer.col3_title}</h4>
             <ul className="space-y-4 text-sm text-white/60">
               <li><Link href={LEGAL_PATHS[lang].terms} className="hover:text-accent transition-colors">{t.footer.col3_item1}</Link></li>
-              <li><Link href={LEGAL_PATHS[lang].sms} className="hover:text-accent transition-colors">SMS Terms</Link></li>
+              <li><Link href={LEGAL_PATHS[lang].sms} className="hover:text-accent transition-colors">{t.footer.sms_terms}</Link></li>
               <li><Link href={LEGAL_PATHS[lang].privacy} className="hover:text-accent transition-colors">{t.footer.col3_item2}</Link></li>
-              <li><Link href="/privacy#cookies" className="hover:text-accent transition-colors">{t.footer.col3_item3}</Link></li>
-              <li><button type="button" onClick={openCookieSettings} className="hover:text-accent transition-colors text-left">Your Privacy Choices</button></li>
+              <li><Link href={`${LEGAL_PATHS[lang].privacy}#cookies`} className="hover:text-accent transition-colors">{t.footer.col3_item3}</Link></li>
+              <li><button type="button" onClick={openCookieSettings} className="hover:text-accent transition-colors text-left">{t.footer.privacy_choices}</button></li>
             </ul>
           </div>
         </div>
@@ -158,9 +158,9 @@ const Footer: React.FC = () => {
             © {new Date().getFullYear()} XTEK AI Agency. {t.footer.rights}
           </p>
           <div className="flex items-center gap-2">
-            <span className="text-white/30 text-xs">Intelligence in Action</span>
+            <span className="text-white/30 text-xs">{t.footer.tagline1}</span>
             <div className="w-1.5 h-1.5 rounded-full bg-primary-light"></div>
-            <span className="text-white/30 text-xs font-serif italic">Global Presence</span>
+            <span className="text-white/30 text-xs font-serif italic">{t.footer.tagline2}</span>
           </div>
         </div>
       </div>
