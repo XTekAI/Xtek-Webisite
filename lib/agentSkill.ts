@@ -31,7 +31,7 @@ export function skillMarkdown(): string {
         `1. Search the site: \`GET ${AGENT_SEARCH.endpoint}\` returns Markdown results (title, URL, summary).`,
         '2. Read any page as Markdown by requesting it with the header `Accept: text/markdown`.',
         `3. Site summary for AI assistants: ${absoluteUrl('/llms.txt')}`,
-        `4. Frequently asked questions: ${absoluteUrl('/faq')}`,
+        `4. Frequently asked questions: ${absoluteUrl('/faq')} (Spanish: ${absoluteUrl('/es/preguntas-frecuentes')})`,
         '',
         '## Services',
         '',

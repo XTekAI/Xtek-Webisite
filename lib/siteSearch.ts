@@ -44,7 +44,13 @@ function buildIndex(): SearchDoc[] {
             title: 'Frequently Asked Questions',
             url: absoluteUrl('/faq'),
             summary: 'Detailed answers about websites, SEO, AEO, AI chatbots, automation and digital marketing for small businesses.',
-            body: faqCategories.flatMap((c) => [c.en.title, c.es.title, ...c.items.flatMap((i) => [i.en.q, i.en.a, i.es.q, i.es.a])]).join(' '),
+            body: faqCategories.flatMap((c) => [c.en.title, ...c.items.flatMap((i) => [i.en.q, i.en.a])]).join(' '),
+        },
+        {
+            title: 'Preguntas frecuentes (español)',
+            url: absoluteUrl('/es/preguntas-frecuentes'),
+            summary: 'Respuestas sobre páginas web, SEO, AEO, chatbots de IA, automatización y marketing digital para negocios pequeños, en español.',
+            body: faqCategories.flatMap((c) => [c.es.title, ...c.items.flatMap((i) => [i.es.q, i.es.a])]).join(' '),
         },
         {
             title: 'Success Stories',

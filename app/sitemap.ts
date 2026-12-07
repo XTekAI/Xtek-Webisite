@@ -5,6 +5,7 @@ import { services } from '../content/services';
 import { industries } from '../content/industries';
 import { solutions } from '../content/solutions';
 import { absoluteUrl, toIsoDate } from '../lib/seo';
+import { FAQ_LAST_UPDATED } from '../content/faq';
 
 // Bump this when the static pages change in a meaningful way.
 const SITE_LAST_UPDATED = '2026-11-23';
@@ -15,6 +16,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
         url: absoluteUrl(path),
         lastModified: SITE_LAST_UPDATED,
     }));
+    staticPages.push(
+        { url: absoluteUrl('/faq'), lastModified: FAQ_LAST_UPDATED },
+        { url: absoluteUrl('/es/preguntas-frecuentes'), lastModified: FAQ_LAST_UPDATED },
+    );
 
     const areaPages = serviceAreas.map((area) => ({
         url: absoluteUrl(`/service-areas/${area.id}`),

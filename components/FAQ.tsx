@@ -2,6 +2,7 @@
 
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { useLanguage } from '../context/LanguageContext';
 
 const FAQItem: React.FC<{ question: string; answer: string }> = ({ question, answer }) => {
@@ -30,7 +31,7 @@ const FAQItem: React.FC<{ question: string; answer: string }> = ({ question, ans
 };
 
 const FAQ: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   return (
     <section id="faq" className="py-24 px-6 relative overflow-hidden bg-primary/20">
@@ -52,6 +53,12 @@ const FAQ: React.FC = () => {
           <FAQItem question={t.faq.q7} answer={t.faq.a7} />
           <FAQItem question={t.faq.q8} answer={t.faq.a8} />
           <FAQItem question={t.faq.q9} answer={t.faq.a9} />
+        </div>
+
+        <div className="text-center mt-10">
+          <Link href="/faq" className="inline-flex items-center gap-2 font-semibold text-accent hover:text-white transition-colors">
+            {lang === 'es' ? 'Ver todas las preguntas frecuentes' : 'See all frequently asked questions'} →
+          </Link>
         </div>
       </div>
     </section>

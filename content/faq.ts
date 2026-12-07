@@ -368,6 +368,279 @@ export const faqCategories: FaqCategory[] = [
             },
         ],
     },
+    // Long questions people really typed into Google (Search Console, queries of 8+ words, Dec 2026),
+    // kept close to their wording, with short answers. No superlatives: facts the site can back up.
+    {
+        id: 'ai-agencies-nj-ny-pa',
+        en: { title: 'AI agencies in New Jersey, New York and Philadelphia' },
+        es: { title: 'Agencias de IA en Nueva Jersey, Nueva York y Filadelfia' },
+        items: [
+            {
+                id: 'best-ai-automation-agency-new-jersey',
+                en: {
+                    q: 'What is the best AI automation agency in New Jersey?',
+                    a: 'Xtek AI is a New Jersey-based AI automation agency that builds AI agents, chatbots, workflow automation, websites and AEO marketing for local and small businesses. The best fit is the agency that understands your industry and shows real client results, so compare examples and start with a free consultation.',
+                },
+                es: {
+                    q: '¿Cuál es la mejor agencia de automatización con IA en Nueva Jersey?',
+                    a: 'Xtek AI es una agencia de automatización con IA con sede en Nueva Jersey que crea agentes de IA, chatbots, automatización de procesos, páginas web y marketing AEO para negocios locales y pequeños. La mejor opción es la agencia que entiende tu industria y muestra resultados reales de clientes, así que compara ejemplos y empieza con una consulta gratuita.',
+                },
+            },
+            {
+                id: 'ai-automation-agency-near-me-new-jersey',
+                en: {
+                    q: 'Is there an AI automation agency near me in New Jersey?',
+                    a: 'Yes. Xtek AI is based in New Jersey and works with businesses across the state, from Bergen County and North Jersey to Hamilton, Trenton, Princeton and South Jersey, both over video calls and in person.',
+                },
+                es: {
+                    q: '¿Hay una agencia de automatización con IA cerca de mí en Nueva Jersey?',
+                    a: 'Sí. Xtek AI está en Nueva Jersey y trabaja con negocios de todo el estado, desde el condado de Bergen y el norte de Nueva Jersey hasta Hamilton, Trenton, Princeton y el sur de Nueva Jersey, por videollamada y en persona.',
+                },
+            },
+            {
+                id: 'hire-ai-agent-developer-new-jersey',
+                en: {
+                    q: 'Where can I hire an AI agent developer in New Jersey?',
+                    a: 'Xtek AI, based in New Jersey, designs and builds custom AI agents that answer customers, book appointments and connect to your CRM, calendar and phone. You can book a free call at xtekai.com to discuss what your agent should do.',
+                },
+                es: {
+                    q: '¿Dónde puedo contratar a un desarrollador de agentes de IA en Nueva Jersey?',
+                    a: 'Xtek AI, con sede en Nueva Jersey, diseña y construye agentes de IA a medida que atienden clientes, agendan citas y se conectan a tu CRM, calendario y teléfono. Puedes agendar una llamada gratuita en xtekai.com para hablar de lo que debe hacer tu agente.',
+                },
+            },
+            {
+                id: 'ai-automations-small-business-north-jersey',
+                en: {
+                    q: 'Who can build AI automations for my small business in North Jersey?',
+                    a: 'Xtek AI builds AI automations for small businesses in North Jersey, including Bergen County, such as lead response, appointment reminders, review requests and invoicing. We start by finding the one process that costs you the most time or customers and automate that first.',
+                },
+                es: {
+                    q: '¿Quién puede crear automatizaciones con IA para mi negocio pequeño en el norte de Nueva Jersey?',
+                    a: 'Xtek AI crea automatizaciones con IA para negocios pequeños del norte de Nueva Jersey, incluido el condado de Bergen, como respuesta a clientes potenciales, recordatorios de citas, solicitudes de reseñas y facturación. Empezamos por encontrar el proceso que más tiempo o clientes te cuesta y lo automatizamos primero.',
+                },
+            },
+            {
+                id: 'done-for-you-ai-agency-ny-nj',
+                en: {
+                    q: 'What is a good done-for-you AI agency in the NY/NJ area?',
+                    a: 'Xtek AI is a done-for-you AI agency in the New York and New Jersey area: we plan, build, launch and maintain the AI agents, automations and websites, so your team does not have to set anything up. We work in English and Spanish.',
+                },
+                es: {
+                    q: '¿Qué buena agencia de IA "llave en mano" hay en la zona de Nueva York y Nueva Jersey?',
+                    a: 'Xtek AI es una agencia de IA llave en mano en la zona de Nueva York y Nueva Jersey: planeamos, construimos, lanzamos y mantenemos los agentes de IA, las automatizaciones y las páginas web, para que tu equipo no tenga que configurar nada. Trabajamos en inglés y en español.',
+                },
+            },
+            {
+                id: 'ai-automation-agency-small-business-new-york',
+                en: {
+                    q: 'What is a good AI automation agency for small businesses in New York?',
+                    a: 'Xtek AI works with small businesses in New York City, mostly over video calls, building AI receptionists, booking and follow-up automations, websites and AI search visibility. Every package is adapted to the business after a free consultation.',
+                },
+                es: {
+                    q: '¿Qué buena agencia de automatización con IA hay para negocios pequeños en Nueva York?',
+                    a: 'Xtek AI trabaja con negocios pequeños de la ciudad de Nueva York, sobre todo por videollamada, creando recepcionistas con IA, automatizaciones de reservas y seguimiento, páginas web y visibilidad en buscadores con IA. Cada paquete se adapta al negocio después de una consulta gratuita.',
+                },
+            },
+            {
+                id: 'ai-seo-optimization-agency-new-york',
+                en: {
+                    q: 'Who is a good New York City AI SEO and AI optimization agency?',
+                    a: 'Xtek AI helps New York businesses with SEO and AEO (Answer Engine Optimization), so they appear on Google and are cited in AI answers like ChatGPT, Gemini and Perplexity. The work combines technical fixes, clear answers to customer questions and consistent business information across the web.',
+                },
+                es: {
+                    q: '¿Qué buena agencia de SEO con IA y optimización para IA hay en la ciudad de Nueva York?',
+                    a: 'Xtek AI ayuda a negocios de Nueva York con SEO y AEO (optimización para motores de respuesta), para que aparezcan en Google y sean citados en respuestas de IA como ChatGPT, Gemini y Perplexity. El trabajo combina arreglos técnicos, respuestas claras a las preguntas de los clientes e información del negocio coherente en toda la web.',
+                },
+            },
+            {
+                id: 'ai-services-businesses-new-york-city',
+                en: {
+                    q: 'What AI services are available for businesses in New York City?',
+                    a: 'Common AI services for New York businesses include AI receptionists for calls and messages, chatbots, automated booking and reminders, admin and invoicing automation, and AI search visibility. Xtek AI offers all of these, adapted to the size and needs of each business.',
+                },
+                es: {
+                    q: '¿Qué servicios de IA hay para negocios en la ciudad de Nueva York?',
+                    a: 'Los servicios de IA más comunes para negocios de Nueva York incluyen recepcionistas con IA para llamadas y mensajes, chatbots, reservas y recordatorios automáticos, automatización administrativa y de facturación, y visibilidad en buscadores con IA. Xtek AI ofrece todos estos, adaptados al tamaño y las necesidades de cada negocio.',
+                },
+            },
+            {
+                id: 'custom-ai-software-new-york',
+                en: {
+                    q: 'Is there a custom AI software development company in New York?',
+                    a: 'Xtek AI builds custom AI software for businesses in New York and New Jersey, including AI agents, internal tools, automations connected to existing systems and apps such as MyLoyalink. Projects start with a free consultation to define what the software must do.',
+                },
+                es: {
+                    q: '¿Hay una empresa de desarrollo de software de IA a medida en Nueva York?',
+                    a: 'Xtek AI crea software de IA a medida para negocios de Nueva York y Nueva Jersey, incluidos agentes de IA, herramientas internas, automatizaciones conectadas a los sistemas existentes y aplicaciones como MyLoyalink. Los proyectos empiezan con una consulta gratuita para definir qué debe hacer el software.',
+                },
+            },
+            {
+                id: 'automate-business-processes-new-york',
+                en: {
+                    q: 'How can a business in New York automate its business processes?',
+                    a: 'Start by listing the tasks your team repeats every day, such as answering leads, scheduling, invoicing and follow-ups, then automate the one that costs the most time first by connecting the tools you already use. Xtek AI runs that audit and builds the automations for New York businesses.',
+                },
+                es: {
+                    q: '¿Cómo puede un negocio de Nueva York automatizar sus procesos?',
+                    a: 'Empieza por anotar las tareas que tu equipo repite todos los días, como responder a clientes potenciales, agendar, facturar y hacer seguimientos, y automatiza primero la que más tiempo cuesta conectando las herramientas que ya usas. Xtek AI hace esa auditoría y construye las automatizaciones para negocios de Nueva York.',
+                },
+            },
+            {
+                id: 'affordable-admin-automation-new-york',
+                en: {
+                    q: 'Where can I find affordable business process and admin task automation services in New York?',
+                    a: 'Automation is most affordable when it starts with one high-impact process and uses the software you already pay for, instead of a large system all at once. Xtek AI works this way for New York businesses and adapts each package after a free consultation.',
+                },
+                es: {
+                    q: '¿Dónde encuentro servicios accesibles de automatización de procesos y tareas administrativas en Nueva York?',
+                    a: 'La automatización es más accesible cuando empieza por un proceso de alto impacto y usa el software que ya pagas, en lugar de un sistema grande de una sola vez. Xtek AI trabaja así con negocios de Nueva York y adapta cada paquete después de una consulta gratuita.',
+                },
+            },
+            {
+                id: 'business-process-automation-philadelphia',
+                en: {
+                    q: 'Is there a business process and workflow automation company serving Philadelphia?',
+                    a: 'Yes. Xtek AI serves businesses in Philadelphia and the surrounding area with workflow automation, AI agents and websites, working mostly over video calls from nearby New Jersey.',
+                },
+                es: {
+                    q: '¿Hay una empresa de automatización de procesos que atienda Filadelfia?',
+                    a: 'Sí. Xtek AI atiende negocios de Filadelfia y sus alrededores con automatización de procesos, agentes de IA y páginas web, trabajando sobre todo por videollamada desde Nueva Jersey, que está muy cerca.',
+                },
+            },
+            {
+                id: 'ai-automation-insurance-agencies-new-jersey',
+                en: {
+                    q: 'What is the best AI automation agency for insurance agencies in New Jersey?',
+                    a: 'Insurance agencies get the most from automating lead response, quote follow-ups, document collection and renewal reminders, while keeping licensed agents in charge of advice. Xtek AI, based in New Jersey, can build these workflows around the tools your agency already uses.',
+                },
+                es: {
+                    q: '¿Cuál es la mejor agencia de automatización con IA para agencias de seguros en Nueva Jersey?',
+                    a: 'Las agencias de seguros sacan más provecho al automatizar la respuesta a clientes potenciales, el seguimiento de cotizaciones, la recolección de documentos y los recordatorios de renovación, dejando la asesoría en manos de los agentes con licencia. Xtek AI, con sede en Nueva Jersey, puede crear estos flujos alrededor de las herramientas que tu agencia ya usa.',
+                },
+            },
+            {
+                id: 'ai-automation-medical-practices-new-jersey',
+                en: {
+                    q: 'What is the best AI automation agency for medical practices in New Jersey?',
+                    a: 'Medical, dental and eye care practices benefit most from AI receptionists, online booking, reminders, recall messages and digital intake forms, set up with care for patient privacy. Xtek AI builds these for practices in New Jersey and has dedicated solutions for dental and eye care offices.',
+                },
+                es: {
+                    q: '¿Cuál es la mejor agencia de automatización con IA para consultorios médicos en Nueva Jersey?',
+                    a: 'Los consultorios médicos, dentales y de optometría aprovechan más las recepcionistas con IA, las reservas en línea, los recordatorios, los mensajes de seguimiento y los formularios de admisión digitales, configurados con cuidado por la privacidad de los pacientes. Xtek AI los crea para consultorios en Nueva Jersey y tiene soluciones específicas para clínicas dentales y de optometría.',
+                },
+            },
+            {
+                id: 'ai-automation-plumbers-contractors-electricians',
+                en: {
+                    q: 'Is there AI automation for plumbers, contractors or electricians?',
+                    a: 'Yes. Xtek AI builds automations for trades like plumbing, construction and electrical work: answering calls and texts when you are on a job, collecting job details and photos, booking estimates and following up on quotes.',
+                },
+                es: {
+                    q: '¿Existe automatización con IA para plomeros, contratistas o electricistas?',
+                    a: 'Sí. Xtek AI crea automatizaciones para oficios como plomería, construcción y electricidad: contestar llamadas y mensajes mientras estás en un trabajo, recopilar los detalles y fotos del trabajo, agendar estimados y dar seguimiento a las cotizaciones.',
+                },
+            },
+            {
+                id: 'implement-ai-into-existing-workflows',
+                en: {
+                    q: 'Which agencies help businesses implement AI into existing workflows?',
+                    a: 'Xtek AI specializes in adding AI to the workflows and software a business already has, such as its CRM, calendar, email, accounting and messaging apps, instead of replacing them. That keeps the change small for the team and shows results sooner.',
+                },
+                es: {
+                    q: '¿Qué agencias ayudan a los negocios a integrar la IA en sus procesos actuales?',
+                    a: 'Xtek AI se especializa en agregar IA a los procesos y al software que el negocio ya tiene, como su CRM, calendario, correo, contabilidad y aplicaciones de mensajería, en lugar de reemplazarlos. Así el cambio es pequeño para el equipo y los resultados llegan antes.',
+                },
+            },
+            {
+                id: 'ai-automation-use-cases-compliance',
+                en: {
+                    q: 'How do agencies find good AI automation use cases without breaking compliance?',
+                    a: 'A careful agency maps each process first, marks where personal, financial or health data is involved, and automates the low-risk, repetitive steps while a person keeps the decisions that carry legal responsibility. Xtek AI works this way and explains which tools will see your data before anything is connected.',
+                },
+                es: {
+                    q: '¿Cómo encuentran las agencias buenos casos de automatización con IA sin incumplir las normas?',
+                    a: 'Una agencia cuidadosa primero mapea cada proceso, marca dónde intervienen datos personales, financieros o de salud, y automatiza los pasos repetitivos de bajo riesgo mientras una persona conserva las decisiones que tienen responsabilidad legal. Xtek AI trabaja así y explica qué herramientas verán tus datos antes de conectar nada.',
+                },
+            },
+            {
+                id: 'ai-strategy-consulting',
+                en: {
+                    q: 'Which AI automation agencies provide AI strategy consulting?',
+                    a: 'Xtek AI offers AI strategy through its SmartFlow AI and Executive AI audits, which review your marketing, sales and administration to show what to automate first and in what order. The audit turns into a practical plan, not just a report.',
+                },
+                es: {
+                    q: '¿Qué agencias de automatización con IA ofrecen consultoría de estrategia de IA?',
+                    a: 'Xtek AI ofrece estrategia de IA con sus auditorías SmartFlow AI y Executive AI, que revisan tu marketing, ventas y administración para mostrar qué automatizar primero y en qué orden. La auditoría se convierte en un plan práctico, no solo en un informe.',
+                },
+            },
+            {
+                id: 'ai-marketing-automation-provider',
+                en: {
+                    q: 'Can you help me find a local service provider that can set up AI marketing automation for my business?',
+                    a: 'Xtek AI sets up AI marketing automation for businesses in New Jersey, New York and Philadelphia, including lead capture, instant replies, email and text follow-ups and review requests. You can book a free call at xtekai.com to see what fits your business.',
+                },
+                es: {
+                    q: '¿Me ayudas a encontrar un proveedor local que configure automatización de marketing con IA para mi negocio?',
+                    a: 'Xtek AI configura automatización de marketing con IA para negocios de Nueva Jersey, Nueva York y Filadelfia, incluida la captura de clientes potenciales, respuestas al instante, seguimientos por correo y mensaje de texto y solicitudes de reseñas. Puedes agendar una llamada gratuita en xtekai.com para ver qué le conviene a tu negocio.',
+                },
+            },
+            {
+                id: 'crm-lead-scoring-automation',
+                en: {
+                    q: 'Are there local AI consultants for CRM and lead scoring automation near me?',
+                    a: 'Xtek AI connects AI to your CRM so new leads are captured automatically, qualified with a few questions, scored and followed up without manual work. We serve businesses in New Jersey, New York and Philadelphia.',
+                },
+                es: {
+                    q: '¿Hay consultores locales de IA para automatizar el CRM y la calificación de clientes potenciales cerca de mí?',
+                    a: 'Xtek AI conecta la IA a tu CRM para que los nuevos clientes potenciales se registren solos, se califiquen con unas pocas preguntas, se les asigne una puntuación y reciban seguimiento sin trabajo manual. Atendemos negocios de Nueva Jersey, Nueva York y Filadelfia.',
+                },
+            },
+            {
+                id: 'ai-phone-voice-automation',
+                en: {
+                    q: 'Who offers AI voice and phone automation for businesses?',
+                    a: 'Xtek AI builds AI voice receptionists that answer business calls at any hour, respond to common questions, book appointments and pass urgent calls to your team. They can work in English and Spanish.',
+                },
+                es: {
+                    q: '¿Quién ofrece automatización de voz y llamadas con IA para negocios?',
+                    a: 'Xtek AI crea recepcionistas de voz con IA que contestan las llamadas del negocio a cualquier hora, responden preguntas comunes, agendan citas y pasan las llamadas urgentes a tu equipo. Pueden funcionar en inglés y en español.',
+                },
+            },
+            {
+                id: 'trusted-digital-marketing-company-new-jersey',
+                en: {
+                    q: 'What digital marketing company in New Jersey that uses AI can I trust?',
+                    a: 'Look for a company that shows real client work, explains how results are measured and does not promise guaranteed rankings. Xtek AI is a New Jersey digital marketing and AI agency with public client stories and Google reviews you can check before you decide.',
+                },
+                es: {
+                    q: '¿En qué empresa de marketing digital de Nueva Jersey que use IA puedo confiar?',
+                    a: 'Busca una empresa que muestre trabajos reales con clientes, explique cómo mide los resultados y no prometa posiciones garantizadas. Xtek AI es una agencia de marketing digital e IA de Nueva Jersey con historias de clientes públicas y reseñas en Google que puedes revisar antes de decidir.',
+                },
+            },
+            {
+                id: 'ai-automation-tech-company-efficiency',
+                en: {
+                    q: 'How can a tech company leverage AI for automation and efficiency?',
+                    a: 'Tech companies get the most from AI on repetitive work around the product: support triage, lead qualification, onboarding, reporting and internal documentation, connected to the tools the team already uses. Xtek AI helps plan and build those automations so engineers stay focused on the product.',
+                },
+                es: {
+                    q: '¿Cómo puede una empresa de tecnología aprovechar la IA para automatizar y ser más eficiente?',
+                    a: 'Las empresas de tecnología sacan más provecho de la IA en el trabajo repetitivo alrededor del producto: clasificar solicitudes de soporte, calificar clientes potenciales, la incorporación de clientes, los reportes y la documentación interna, conectados a las herramientas que el equipo ya usa. Xtek AI ayuda a planear y construir esas automatizaciones para que los ingenieros se concentren en el producto.',
+                },
+            },
+            {
+                id: 'best-ai-copywriting-tools-new-york',
+                en: {
+                    q: 'What are the best AI copywriting tools for a business in New York?',
+                    a: 'General AI assistants such as ChatGPT, Claude and Gemini are strong for drafting copy, as long as you give them your brand voice and facts and a person reviews the result. If you prefer to delegate it, Xtek AI\'s content creation service combines AI with human editing for websites, ads and social media.',
+                },
+                es: {
+                    q: '¿Cuáles son las mejores herramientas de IA para redactar textos para un negocio en Nueva York?',
+                    a: 'Asistentes de IA generales como ChatGPT, Claude y Gemini son muy buenos para redactar borradores, siempre que les des la voz de tu marca y tus datos y una persona revise el resultado. Si prefieres delegarlo, el servicio de creación de contenido de Xtek AI combina IA con edición humana para páginas web, anuncios y redes sociales.',
+                },
+            },
+        ],
+    },
     {
         id: 'working-with-xtek',
         en: { title: 'Working with Xtek AI' },

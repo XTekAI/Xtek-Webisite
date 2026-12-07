@@ -161,7 +161,11 @@ const Header: React.FC = () => {
                   </Link>
                 </>
               )}
-              <a href={`/#${link.id}`} onClick={(e) => handleNavigation(e, link.id)} className="text-sm font-medium !text-white hover:text-accent transition-colors">{link.label}</a>
+              {link.id === 'faq' ? (
+                <Link href="/faq" className="text-sm font-medium !text-white hover:text-accent transition-colors">{link.label}</Link>
+              ) : (
+                <a href={`/#${link.id}`} onClick={(e) => handleNavigation(e, link.id)} className="text-sm font-medium !text-white hover:text-accent transition-colors">{link.label}</a>
+              )}
             </React.Fragment>
           ))}
           <div className="relative group">
@@ -273,6 +277,11 @@ const Header: React.FC = () => {
                     </ul>
                   </div>
                 </div>
+              ) : link.id === 'faq' ? (
+                <Link href="/faq" onClick={closeMenuClean} className={mobileRowClass}>
+                  {link.label}
+                  <span className="text-white/30">›</span>
+                </Link>
               ) : (
                 <a href={`/#${link.id}`} onClick={(e) => { e.preventDefault(); closeMenuAndNavigate(link.id); }} className={mobileRowClass}>
                   {link.label}
