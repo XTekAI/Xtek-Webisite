@@ -32,9 +32,9 @@ export const serviceAreas: ServiceArea[] = [
         name: 'New Jersey',
         state: 'NJ',
         kind: 'State',
-        metaTitle: 'AI Automation Agency in New Jersey',
+        metaTitle: 'AI Automation Agency in New Jersey (NJ)',
         metaDescription:
-            'Xtek AI is a New Jersey AI automation agency. We automate follow-up, scheduling, admin work and marketing for NJ small and mid-sized businesses.',
+            'Xtek AI is an AI automation agency based in New Jersey. We set up AI receptionists, lead follow-up, booking and admin automation for NJ small businesses.',
         heroTitle: 'The AI Automation Agency for New Jersey Businesses',
         heroSub:
             'Xtek AI is based in New Jersey. We build AI agents, workflow automations and marketing systems for local businesses across the state, from Bergen County to South Jersey.',
@@ -244,9 +244,9 @@ export const serviceAreas: ServiceArea[] = [
         name: 'Philadelphia',
         state: 'PA',
         kind: 'City',
-        metaTitle: 'AI Automation Agency in Philadelphia, PA',
+        metaTitle: 'AI Automation Agency & Consultant in Philadelphia, PA',
         metaDescription:
-            'AI automation agency serving Philadelphia businesses: AI agents, workflow automation, AI SEO and marketing for Philly and the surrounding area.',
+            'AI automation agency and consultant for Philadelphia businesses, just across the river in NJ: AI agents, workflow automation and AI search marketing.',
         heroTitle: 'AI Automation for Philadelphia Businesses',
         heroSub:
             'Just across the river in New Jersey, we help Philadelphia businesses automate their operations and show up in Google and AI search.',

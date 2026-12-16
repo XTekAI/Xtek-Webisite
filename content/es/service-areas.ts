@@ -18,9 +18,9 @@ const HOW_WE_WORK_REMOTE =
 
 export const serviceAreasEs: Record<string, ServiceAreaCopy> = {
     'new-jersey': {
-        metaTitle: 'Agencia de automatización con IA en New Jersey',
+        metaTitle: 'Agencia de automatización con IA en New Jersey (NJ)',
         metaDescription:
-            'Xtek AI es una agencia de automatización con IA de New Jersey. Automatizamos el seguimiento, las citas, el trabajo administrativo y el marketing de pequeñas y medianas empresas de NJ.',
+            'Xtek AI es una agencia de automatización con IA con base en New Jersey. Ponemos recepcionistas con IA, seguimiento de clientes, citas y automatización administrativa para pequeños negocios de NJ.',
         heroTitle: 'La agencia de automatización con IA para negocios de New Jersey',
         heroSub:
             'Xtek AI tiene su base en New Jersey. Creamos agentes de IA, automatizaciones de procesos y sistemas de marketing para negocios locales de todo el estado, desde el condado de Bergen hasta South Jersey.',
@@ -186,9 +186,9 @@ export const serviceAreasEs: Record<string, ServiceAreaCopy> = {
         ],
     },
     'philadelphia-pa': {
-        metaTitle: 'Agencia de automatización con IA en Filadelfia, PA',
+        metaTitle: 'Agencia y consultor de automatización con IA en Filadelfia, PA',
         metaDescription:
-            'Agencia de automatización con IA para negocios de Filadelfia: agentes de IA, automatización de procesos, SEO con IA y marketing para Filadelfia y sus alrededores.',
+            'Agencia y consultor de automatización con IA para negocios de Filadelfia, al otro lado del río en NJ: agentes de IA, automatización de procesos y marketing en búsquedas con IA.',
         heroTitle: 'Automatización con IA para negocios de Filadelfia',
         heroSub:
             'Del otro lado del río, en New Jersey, ayudamos a los negocios de Filadelfia a automatizar sus operaciones y a aparecer en Google y en las búsquedas con IA.',

@@ -5,9 +5,9 @@ import { reviewsJsonLd } from '../content/google-reviews';
 import { buildMetadata } from '../lib/seo';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Xtek AI | AI Automation Agency in New Jersey & Nationwide',
+  title: 'Xtek AI | AI Automation & Marketing Agency in New Jersey',
   description:
-    'Xtek AI is a New Jersey AI automation agency building AI agents, workflow automation, websites and AEO marketing for NJ, NYC, Philadelphia and beyond.',
+    'New Jersey AI automation agency for small businesses: AI receptionists, lead follow-up, booking and admin automation, websites and AI search marketing.',
   path: '/',
 });
 

@@ -55,11 +55,15 @@ const nextConfig: NextConfig = {
       // 2026-12-15: same topic as the buyer's guide below, which is more complete (Google: fewer, better posts).
       "the-strategic-guide-to-ai-automation-agencies-transforming-business-operations": "/blog/what-is-the-best-ai-automation-agency-in-new-jersey",
     };
-    return Object.entries(removed).map(([slug, destination]) => ({
+    const old = [
+      // Old WordPress feed address that Google still requests (404 before 2026-12-16).
+      { source: '/feed', destination: '/blog', permanent: true },
+    ];
+    return [...old, ...Object.entries(removed).map(([slug, destination]) => ({
       source: `/blog/${slug}`,
       destination,
       permanent: true,
-    }));
+    }))];
   },
 };
 

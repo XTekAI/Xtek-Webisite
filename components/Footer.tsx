@@ -11,6 +11,7 @@ import { SOCIAL_LINKS } from '../lib/seo';
 import { openCookieSettings } from '../lib/consent';
 import { homeHref } from '../lib/navigation';
 import { services } from '../content/services';
+import { serviceAreas } from '../content/service-areas';
 
 
 const Footer: React.FC = () => {
@@ -148,6 +149,20 @@ const Footer: React.FC = () => {
             {services.map((s) => (
               <li key={s.slug}>
                 <Link href={`/services/${s.slug}`} className="block py-2 hover:text-accent transition-colors">{s[lang].name}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        {/* One link per service-area page, so every page of the site points to them (internal linking for SEO). */}
+        <nav aria-label={t.nav.areas_heading} className="pb-10 mb-8 border-t border-white/5 pt-8">
+          <h2 className="font-bold mb-5 text-sm uppercase tracking-widest text-primary-light">{t.nav.areas_heading}</h2>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-1 text-sm text-white/60">
+            {serviceAreas.map((a) => (
+              <li key={a.id}>
+                <Link href={`/service-areas/${a.id}`} className="block py-2 hover:text-accent transition-colors">
+                  {lang === 'es' ? `Automatización con IA en ${a.name}` : `AI automation in ${a.name}`}
+                </Link>
               </li>
             ))}
           </ul>
