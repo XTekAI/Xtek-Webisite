@@ -53,6 +53,18 @@ function buildIndex(): SearchDoc[] {
             body: faqCategories.flatMap((c) => [c.es.title, ...c.items.flatMap((i) => [i.es.q, i.es.a])]).join(' '),
         },
         {
+            title: 'All services',
+            url: absoluteUrl('/services'),
+            summary: 'Every Xtek AI service on one page: growth audit, admin automation, AI agents and chatbots, digital marketing and AEO, web design and content creation.',
+            body: 'services list all services what we do pricing packages',
+        },
+        {
+            title: 'About Xtek AI',
+            url: absoluteUrl('/about'),
+            summary: 'Our story, how we work and who we work with. A New Jersey team building websites, AI agents and automations for local businesses, in English and Spanish.',
+            body: 'about us story team founder Lisandro Orellana New Jersey bilingual',
+        },
+        {
             title: 'Success Stories',
             url: absoluteUrl('/stories'),
             summary: 'Real client projects: booking systems, AI agents, websites and loyalty apps.',

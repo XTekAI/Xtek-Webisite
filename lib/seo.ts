@@ -330,6 +330,7 @@ interface PostInput {
     title: string;
     slug: string;
     date: string;
+    updated?: string;
     excerpt?: string;
     featuredImage?: string;
     tags: string[];
@@ -339,6 +340,7 @@ interface PostInput {
 export const blogPostingJsonLd = (post: PostInput, description: string) => {
     const url = absoluteUrl(`/blog/${post.slug}`);
     const published = toIsoDate(post.date);
+    const modified = post.updated ? toIsoDate(post.updated) ?? published : published;
     return {
         '@context': 'https://schema.org',
         '@type': 'BlogPosting',
@@ -348,7 +350,7 @@ export const blogPostingJsonLd = (post: PostInput, description: string) => {
         description,
         url,
         ...(post.featuredImage ? { image: [post.featuredImage] } : {}),
-        ...(published ? { datePublished: published, dateModified: published } : {}),
+        ...(published ? { datePublished: published, dateModified: modified } : {}),
         author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
         publisher: { '@id': ORG_ID },
         inLanguage: 'en-US',

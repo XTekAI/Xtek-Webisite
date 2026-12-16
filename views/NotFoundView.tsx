@@ -11,7 +11,7 @@ import { useLanguage } from '../context/LanguageContext';
 const REDIRECT_SECONDS = 15;
 
 const LINKS = [
-    { href: '/#services', icon: Layers, en: ['Services', 'What we build for your business'], es: ['Servicios', 'Lo que construimos para tu negocio'] },
+    { href: '/services', icon: Layers, en: ['Services', 'What we build for your business'], es: ['Servicios', 'Lo que construimos para tu negocio'] },
     { href: '/solutions', icon: Sparkles, en: ['Solutions', 'AI receptionist, booking, follow-up and more'], es: ['Soluciones', 'Recepcionista con IA, reservas, seguimiento y más'] },
     { href: '/industries', icon: Briefcase, en: ['Industries', 'Studios, shops, contractors and practices'], es: ['Industrias', 'Estudios, tiendas, contratistas y consultorios'] },
     { href: '/service-areas', icon: MapPin, en: ['Service areas', 'New Jersey, NYC, Philadelphia and nationwide'], es: ['Áreas de servicio', 'New Jersey, NYC, Filadelfia y todo el país'] },

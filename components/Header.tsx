@@ -8,7 +8,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { handleSmoothScroll } from '../lib/utils';
 import { MagnetizeButton } from './ui/magnetize-button';
 import LanguageToggle from './LanguageToggle';
-import { homeHref, scrollToSection } from '../lib/navigation';
+import { homeHref, scrollToSection, sectionTop } from '../lib/navigation';
 import { services } from '../content/services';
 
 
@@ -87,12 +87,7 @@ const Header: React.FC = () => {
     } else {
       requestAnimationFrame(() => {
         const element = document.getElementById(targetId);
-        if (element) {
-          const headerOffset = 80;
-          const elementPosition = element.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.scrollY - headerOffset;
-          window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
-        }
+        if (element) window.scrollTo({ top: sectionTop(element), behavior: 'smooth' });
         pendingNavRef.current = null;
       });
     }
@@ -122,13 +117,14 @@ const Header: React.FC = () => {
   };
 
   const navLinks = [
-    { id: 'about', label: t.nav.about },
-    { id: 'services', label: t.nav.services },
+    // "About" and "Services" have their own pages; the rest are sections of the home page.
+    { id: 'about', label: t.nav.about, page: '/about' },
+    { id: 'services', label: t.nav.services, page: '/services' },
     { id: 'success-stories', label: t.nav.testimonials },
     { id: 'blog', label: t.nav.blog },
     { id: 'faq', label: t.nav.faq },
     { id: 'contact', label: t.nav.contact },
-  ];
+  ] as { id: string; label: string; page?: string }[];
 
   // Main menu: the pages visitors look for first. Everything else lives under "More".
   const primaryLinks = navLinks.filter(l => ['services', 'faq', 'contact'].includes(l.id));
@@ -164,6 +160,8 @@ const Header: React.FC = () => {
               )}
               {link.id === 'faq' ? (
                 <Link href={lang === 'es' ? '/es/preguntas-frecuentes' : '/faq'} className="text-sm font-medium !text-white hover:text-accent transition-colors">{link.label}</Link>
+              ) : link.page ? (
+                <Link href={link.page} className="text-sm font-medium !text-white hover:text-accent transition-colors">{link.label}</Link>
               ) : (
                 <a href={`/#${link.id}`} onClick={(e) => handleNavigation(e, link.id)} className="text-sm font-medium !text-white hover:text-accent transition-colors">{link.label}</a>
               )}
@@ -176,7 +174,9 @@ const Header: React.FC = () => {
             </button>
             <div className="absolute top-full right-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible focus-within:opacity-100 focus-within:visible transition-all duration-300">
               <div className="w-56 bg-[#0a0f1c]/95 backdrop-blur-md rounded-lg border border-primary-light/20 shadow-xl flex flex-col py-2">
-                {secondaryLinks.map(link => (
+                {secondaryLinks.map(link => link.page ? (
+                  <Link key={link.id} href={link.page} className="px-4 py-2 text-sm text-white/80 hover:text-accent hover:bg-white/5 transition-colors">{link.label}</Link>
+                ) : (
                   <a key={link.id} href={`/#${link.id}`} onClick={(e) => handleNavigation(e, link.id)} className="px-4 py-2 text-sm text-white/80 hover:text-accent hover:bg-white/5 transition-colors">{link.label}</a>
                 ))}
                 <div className="h-px bg-white/10 my-2 mx-4"></div>
@@ -267,14 +267,14 @@ const Header: React.FC = () => {
                         </li>
                       ))}
                       <li>
-                        <a
-                          href="/#services"
+                        <Link
+                          href="/services"
                           tabIndex={servicesOpen ? 0 : -1}
-                          onClick={(e) => { e.preventDefault(); closeMenuAndNavigate('services'); }}
+                          onClick={closeMenuClean}
                           className="block py-2.5 text-[15px] font-semibold !text-accent"
                         >
                           {t.nav.all_services} →
-                        </a>
+                        </Link>
                       </li>
                     </ul>
                   </div>
@@ -296,7 +296,12 @@ const Header: React.FC = () => {
 
         <p className="mt-7 mb-1 text-[11px] font-bold tracking-widest text-white/40 uppercase">{t.nav.more}</p>
         <nav className="flex flex-col">
-          {secondaryLinks.map(link => (
+          {secondaryLinks.map(link => link.page ? (
+            <Link key={link.id} href={link.page} onClick={closeMenuClean} className={mobileRowClass}>
+              {link.label}
+              <span className="text-white/30">›</span>
+            </Link>
+          ) : (
             <a key={link.id} href={`/#${link.id}`} onClick={(e) => { e.preventDefault(); closeMenuAndNavigate(link.id); }} className={mobileRowClass}>
               {link.label}
               <span className="text-white/30">›</span>

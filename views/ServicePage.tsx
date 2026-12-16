@@ -6,7 +6,6 @@ import { ArrowRight, Check, ChevronDown, Quote } from 'lucide-react';
 import { getService, services, type ServiceSlug } from '../content/services';
 import { useLanguage } from '../context/LanguageContext';
 import { CONTACT } from '../lib/seo';
-import { homeHref } from '../lib/navigation';
 import ContactSection from '../components/ContactSection';
 import CtaButton from '../components/CtaButton';
 
@@ -40,7 +39,7 @@ const ServicePage: React.FC<{ slug: ServiceSlug }> = ({ slug }) => {
                 <nav aria-label="Breadcrumb" className="text-xs text-white/40 mb-6">
                     <Link href="/" className="hover:text-white">{ui.home}</Link>
                     <span className="mx-2">/</span>
-                    <Link href={homeHref('services')} className="hover:text-white">{ui.services}</Link>
+                    <Link href="/services" className="hover:text-white">{ui.services}</Link>
                     <span className="mx-2">/</span>
                     <span className="text-white/60">{c.name}</span>
                 </nav>

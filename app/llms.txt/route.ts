@@ -22,6 +22,8 @@ export function GET() {
         '',
         '## Key pages',
         `- [Home](${SITE_URL}/): overview of services and contact form`,
+        `- [All services](${absoluteUrl('/services')}): every service on one page, with the solutions inside each`,
+        `- [About Xtek AI](${absoluteUrl('/about')}): our story, how we work and who we work with`,
         `- [Success Stories](${absoluteUrl('/stories')}): real client projects (booking systems, AI agents, websites, loyalty apps)`,
         `- [Blog](${absoluteUrl('/blog')}): articles on AI automation and digital marketing`,
         `- [FAQ](${absoluteUrl('/faq')}): detailed answers about websites, SEO and AI search (AEO), digital marketing, AI chatbots and automation (Spanish version: ${absoluteUrl('/es/preguntas-frecuentes')})`,

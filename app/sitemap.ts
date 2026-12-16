@@ -26,6 +26,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: SITE_LAST_UPDATED,
     }));
     staticPages.push(
+        { url: absoluteUrl('/services'), lastModified: '2026-12-15' },
+        { url: absoluteUrl('/about'), lastModified: '2026-12-15' },
         { url: absoluteUrl('/faq'), lastModified: FAQ_LAST_UPDATED },
         { url: absoluteUrl('/es/preguntas-frecuentes'), lastModified: FAQ_LAST_UPDATED },
     );
@@ -42,7 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     const postPages = getAllPosts().map((post) => ({
         url: absoluteUrl(`/blog/${post.slug}`),
-        lastModified: toIsoDate(post.date) ?? SITE_LAST_UPDATED,
+        lastModified: toIsoDate(post.updated ?? post.date) ?? SITE_LAST_UPDATED,
     }));
 
     const industryPages = industries.map((i) => ({

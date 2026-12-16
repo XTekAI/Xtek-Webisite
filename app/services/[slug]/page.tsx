@@ -46,7 +46,7 @@ export default async function Page({ params }: Props) {
                     faqJsonLd(copy.faqs),
                     breadcrumbJsonLd([
                         { name: 'Home', path: '/' },
-                        { name: 'Services', path: '/#services' },
+                        { name: 'Services', path: '/services' },
                         { name: copy.name, path: `/services/${service.slug}` },
                     ]),
                 ]}

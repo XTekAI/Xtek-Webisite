@@ -27,6 +27,8 @@ interface StoredPost {
     seoTitle?: string;
     description?: string;
     date: string; // YYYY-MM-DD
+    /** YYYY-MM-DD of the last real content revision (never changes the publication date). */
+    updated?: string;
     tags?: string[];
     image?: string;
     /** 3-4 short "Label: text" points shown in the Key Takeaways box. */
@@ -38,6 +40,8 @@ export interface BlogPost {
     title: string;
     slug: string;
     date: string;
+    /** Last real revision, same format as `date`; only set when the post was revised. */
+    updated?: string;
     readingTime?: string;
     category?: string;
     tags: string[];
@@ -169,6 +173,7 @@ function toBlogPost(stored: StoredPost, requested: BlogLang): BlogPost {
         seoTitle: post.seoTitle || post.title,
         seoDescription: clampDescription(desc),
         date: displayDate(post.date),
+        ...(stored.updated ? { updated: displayDate(stored.updated) } : {}),
         readingTime: readingTime(content),
         category: tags[0] || 'General',
         tags,

@@ -52,6 +52,8 @@ const nextConfig: NextConfig = {
       "your-complete-guide-to-digital-marketing-agencies": "/services/digital-marketing-aeo",
       "exploring-the-world-of-effective-context-engineering-for-ai-agents": "/services/ai-agents-chatbots",
       "unveiling-the-value-of-a-digital-marketing-agency": "/services/digital-marketing-aeo",
+      // 2026-12-15: same topic as the buyer's guide below, which is more complete (Google: fewer, better posts).
+      "the-strategic-guide-to-ai-automation-agencies-transforming-business-operations": "/blog/what-is-the-best-ai-automation-agency-in-new-jersey",
     };
     return Object.entries(removed).map(([slug, destination]) => ({
       source: `/blog/${slug}`,

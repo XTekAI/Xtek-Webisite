@@ -1,21 +1,22 @@
 "use client";
 
 import React from 'react';
-import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight, Handshake, Search, Wrench } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
-const StatCard: React.FC<{ value: string; label: string }> = ({ value, label }) => (
-  <div className="text-center">
-    <div className="text-4xl md:text-5xl font-bold text-primary-light mb-2">{value}</div>
-    <div className="text-sm uppercase tracking-widest text-white/40 font-bold">{label}</div>
-  </div>
-);
-
+// Home "Who we are" section. The full story lives on /about. No invented figures and no stock photos
+// posing as the team (Google spam policies + brand rules).
 const AboutUs: React.FC = () => {
-  const { t, lang } = useLanguage();
+  const { t } = useLanguage();
+  const points = [
+    { icon: <Search className="w-5 h-5" />, title: t.about.point1_title, text: t.about.point1_text },
+    { icon: <Wrench className="w-5 h-5" />, title: t.about.point2_title, text: t.about.point2_text },
+    { icon: <Handshake className="w-5 h-5" />, title: t.about.point3_title, text: t.about.point3_text },
+  ];
   return (
     <section id="about" className="py-24 md:py-32 px-6 relative overflow-hidden bg-primary/20">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-center">
         <div>
           <span className="text-sm font-bold text-secondary uppercase tracking-widest mb-6 inline-block">
             {t.about.badge}
@@ -27,29 +28,22 @@ const AboutUs: React.FC = () => {
             <p>{t.about.p1}</p>
             <p>{t.about.p2}</p>
           </div>
-
-          <div className="grid grid-cols-3 gap-8 mt-16 pt-12 border-t border-white/10">
-            <StatCard value={t.about.stat1_val} label={t.about.stat1_label} />
-            <StatCard value={t.about.stat2_val} label={t.about.stat2_label} />
-            <StatCard value={t.about.stat3_val} label={t.about.stat3_label} />
-          </div>
+          <Link href="/about" className="mt-10 inline-flex items-center gap-2 text-primary-light font-semibold hover:text-accent transition-colors">
+            {t.about.cta} <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
 
-        <div className="relative">
-          <div className="aspect-square glass rounded-[60px] overflow-hidden rotate-3 relative z-10">
-            <Image
-              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1000"
-              alt={lang === 'es' ? 'Equipo de trabajo colaborando en un proyecto de automatización' : 'Business team collaborating on an automation project'}
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover grayscale opacity-60"
-            />
-          </div>
-          {/* Decorative shapes */}
-          <div className="absolute -top-10 -right-10 w-64 h-64 bg-primary-light/10 blur-3xl rounded-full"></div>
-          <div className="absolute -bottom-10 -left-10 w-64 h-64 bg-secondary/10 blur-3xl rounded-full"></div>
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] border border-white/5 rounded-[80px] -rotate-6"></div>
-        </div>
+        <ol className="space-y-5">
+          {points.map((p, i) => (
+            <li key={i} className="glass rounded-3xl p-6 md:p-8 border border-white/10 flex gap-5">
+              <span className="w-11 h-11 shrink-0 rounded-2xl bg-primary-light/20 text-primary-light flex items-center justify-center">{p.icon}</span>
+              <div>
+                <h3 className="text-xl font-semibold !text-white mb-1">{p.title}</h3>
+                <p className="text-white/60 leading-relaxed">{p.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
