@@ -1,13 +1,16 @@
 "use client";
 
-import React, { lazy, Suspense } from 'react';
+import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { handleSmoothScroll } from '../lib/utils';
 import { MagnetizeButton } from './ui/magnetize-button';
 import NeuralBackground from './ui/flow-field-background';
+import dynamic from 'next/dynamic';
+
+const HeroX3D = dynamic(() => import('./HeroX3D'), { ssr: false });
 
 const Hero: React.FC = () => {
-  const { t, lang, isLandingMode } = useLanguage();
+  const { t, isLandingMode } = useLanguage();
   const heroContent = isLandingMode ? t.landing.hero : t.hero;
 
   return (
@@ -63,41 +66,10 @@ const Hero: React.FC = () => {
         </div>
 
         {/* Floating Visual Element (Abstract AI Representation) */}
-        <div className="mt-20 relative mx-auto max-w-5xl animate-float">
-          {/* TEST option A: real client websites we built, playing inside phones (replaces the stock photo). */}
-          <div className="glass rounded-3xl aspect-square sm:aspect-video overflow-hidden shadow-2xl relative bg-gradient-to-br from-primary via-[#04293a] to-[#2a1d2b]">
-            <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-primary-light/25 blur-3xl pointer-events-none"></div>
-            <div className="absolute -bottom-24 -right-16 w-96 h-96 rounded-full bg-secondary/25 blur-3xl pointer-events-none"></div>
-            <div className="absolute inset-0 flex items-start sm:items-center justify-center gap-3 sm:gap-6 md:gap-10 pt-10 sm:pt-0 sm:pb-16 px-4">
-              {[
-                { src: 'yoja-site', name: 'Yoja Hair Lounge', side: true },
-                { src: 'inked-city-site', name: 'Inked City', side: false },
-                { src: 'zambranos-site', name: "Zambrano's", side: true },
-              ].map((v) => (
-                <figure key={v.src} className={`relative shrink-0 ${v.side ? 'w-[26%] sm:w-[19%] translate-y-6 opacity-90' : 'w-[32%] sm:w-[23%] z-10'}`}>
-                  <div className="rounded-[1.4rem] md:rounded-[2rem] p-1 md:p-1.5 bg-black/80 border border-white/15 shadow-2xl shadow-black/50">
-                    <video
-                      className="w-full aspect-[480/934] object-cover rounded-[1.15rem] md:rounded-[1.6rem] bg-black"
-                      src={`/landing/${v.src}.mp4`}
-                      poster={`/landing/${v.src}.jpg`}
-                      autoPlay muted loop playsInline preload="metadata"
-                      aria-label={v.name}
-                    />
-                  </div>
-                  <figcaption className="mt-2 text-center text-[10px] md:text-xs text-white/60 font-medium">{v.name}</figcaption>
-                </figure>
-              ))}
-            </div>
-            <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-primary to-transparent z-10 pointer-events-none"></div>
-            <div className="absolute bottom-6 md:bottom-10 left-6 md:left-10 z-20 text-left">
-              <div className="flex items-center gap-2 text-primary-light mb-2">
-                <div className="w-8 h-1 bg-primary-light"></div>
-                <span className="text-xs md:text-sm font-bold tracking-widest uppercase">{lang === 'es' ? 'Trabajo real' : 'Real work'}</span>
-              </div>
-              <p className="text-xl md:text-3xl font-bold">
-                {lang === 'es' ? <>Webs que hicimos para <span className="font-serif italic font-normal text-secondary">negocios locales</span></> : <>Websites we built for <span className="font-serif italic font-normal text-secondary">local businesses</span></>}
-              </p>
-            </div>
+        <div className="mt-16 md:mt-20 relative mx-auto max-w-5xl">
+          {/* The XTEK X in real-time 3D (three.js, loads after the text). */}
+          <div className="relative aspect-square sm:aspect-[16/9] w-full">
+            <HeroX3D />
           </div>
         </div>
       </div>

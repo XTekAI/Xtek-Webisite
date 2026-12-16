@@ -5,7 +5,7 @@ import React from 'react';
 import Hero from '../components/Hero';
 import TrustedBy from '../components/TrustedBy';
 import AboutUs from '../components/AboutUs';
-import Services from '../components/ServicesNegative';
+import Services from '../components/ServicesX';
 import SuccessStories from '../components/SuccessStories';
 import ContactSection from '../components/ContactSection';
 import BlogSection from '../components/BlogSection';
