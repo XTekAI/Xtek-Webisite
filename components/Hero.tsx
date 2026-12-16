@@ -5,9 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { handleSmoothScroll } from '../lib/utils';
 import { MagnetizeButton } from './ui/magnetize-button';
 import NeuralBackground from './ui/flow-field-background';
-import dynamic from 'next/dynamic';
-
-const HeroX3D = dynamic(() => import('./HeroX3D'), { ssr: false });
+import HeroTeki from './HeroTeki';
 
 const Hero: React.FC = () => {
   const { t, isLandingMode } = useLanguage();
@@ -28,9 +26,9 @@ const Hero: React.FC = () => {
       {/* Overlay gradient to ensure text readability */}
       <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary/60 to-primary z-0 pointer-events-none"></div>
 
-      <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&q=80')] bg-cover bg-center opacity-10 mix-blend-overlay z-0 pointer-events-none"></div>
 
-      <div className="max-w-7xl mx-auto text-center relative z-10 px-5 md:px-6">
+      <div className="max-w-7xl w-full mx-auto relative z-10 px-5 md:px-6 py-14 md:py-20 grid lg:grid-cols-[1.65fr_1fr] gap-8 lg:gap-16 items-center">
+        <div className="text-center lg:text-left">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-primary-light text-[10px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest mb-8 animate-fade-in-up">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-light opacity-75"></span>
@@ -40,7 +38,7 @@ const Hero: React.FC = () => {
         </div>
 
         {/* Brand mix rule: Inter Bold headline + the key phrase in Playfair Display italic (coral on dark). */}
-        <h1 className="max-w-5xl mx-auto text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08] mb-8 md:animate-fade-in-up md:[animation-delay:200ms] !text-white">
+        <h1 className="max-w-5xl mx-auto text-4xl md:text-6xl lg:text-[4rem] font-bold tracking-tight leading-[1.08] mb-8 md:animate-fade-in-up md:[animation-delay:200ms] !text-white">
           {heroContent.title_part1}{' '}
           <span className="font-serif italic font-medium text-accent">{heroContent.title_part2}</span>
         </h1>
@@ -49,7 +47,7 @@ const Hero: React.FC = () => {
           {heroContent.subtitle}
         </p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up [animation-delay:600ms]">
+        <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 animate-fade-in-up [animation-delay:600ms]">
           <MagnetizeButton
             onClick={(e) => handleSmoothScroll(e, 'contact')}
             className="w-full sm:w-auto px-8 py-4 bg-primary-light text-white font-bold rounded-full hover:bg-secondary hover:scale-105 transition-all shadow-lg shadow-primary-light/20 flex items-center justify-center gap-2 border-none h-auto"
@@ -65,13 +63,8 @@ const Hero: React.FC = () => {
           </a>
         </div>
 
-        {/* Floating Visual Element (Abstract AI Representation) */}
-        <div className="mt-16 md:mt-20 relative mx-auto max-w-5xl">
-          {/* The XTEK X in real-time 3D (three.js, loads after the text). */}
-          <div className="relative aspect-square sm:aspect-[16/9] w-full">
-            <HeroX3D />
-          </div>
         </div>
+        <HeroTeki />
       </div>
     </section>
   );

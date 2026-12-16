@@ -8,7 +8,6 @@ import { getAllPosts } from '../lib/blogLoader';
 
 
 const BlogSection: React.FC = () => {
-    // @ts-ignore
     const { t, lang } = useLanguage();
     const posts = getAllPosts(lang);
 

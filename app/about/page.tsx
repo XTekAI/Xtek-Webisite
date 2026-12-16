@@ -6,6 +6,7 @@ import Bi from '../../components/Bi';
 import JsonLd from '../../components/JsonLd';
 import ContactSection from '../../components/ContactSection';
 import LiquidBackdrop from '../../components/LiquidBackdrop';
+import FounderPortrait from '../../components/FounderPortrait';
 import { FOUNDER, breadcrumbJsonLd, buildMetadata, webPageJsonLd } from '../../lib/seo';
 
 // Our story. Rules: no founding year (owner's request), no invented figures, no stock photos posing as the
@@ -133,13 +134,16 @@ export default function AboutPage() {
                     </div>
                 </section>
 
-                <section className="liquid-glass p-8 text-center mb-8">
+                <section className="grid md:grid-cols-[0.9fr_1.1fr] items-center gap-8 md:gap-12 mb-8 border-t border-white/10 pt-12">
+                    <FounderPortrait className="aspect-[4/5] w-full max-w-md mx-auto rounded-2xl" />
+                    <div className="pb-6">
                     <p className="text-sm font-semibold tracking-wider text-primary-light uppercase mb-2"><Bi en="Founder" es="Fundador" /></p>
-                    <h2 className="text-2xl font-bold text-white mb-1">{FOUNDER.name}</h2>
+                    <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">{FOUNDER.name}</h2>
                     <p className="text-white/60 mb-4"><Bi en="Founder & CEO, Xtek AI" es="Fundador y CEO, Xtek AI" /></p>
                     <a href={FOUNDER.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary-light hover:text-accent">
                         <Linkedin className="w-4 h-4" /> <Bi en="Connect on LinkedIn" es="Conecta en LinkedIn" />
                     </a>
+                    </div>
                 </section>
             </div>
             <ContactSection />

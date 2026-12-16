@@ -34,7 +34,7 @@ const ProductCard: React.FC<{ product: Product; onCta: () => void }> = ({ produc
           {product.status_label}
         </span>
       </div>
-      <h3 className="text-3xl font-bold mb-2 !text-white">{product.name}</h3>
+      <h2 className="text-3xl font-bold mb-2 !text-white">{product.name}</h2>
       <p className="text-primary-light font-bold mb-4">{product.tagline}</p>
       <p className="text-white/60 leading-relaxed mb-6">{product.description}</p>
       <ul className="space-y-3 mb-8 flex-1">
@@ -110,7 +110,7 @@ const ProductsPage: React.FC = () => {
               e.preventDefault();
               goToContact();
             }}
-            className="px-12 py-5 bg-primary-light text-white font-bold rounded-full text-xl hover:bg-secondary hover:scale-105 transition-all shadow-xl shadow-primary-light/20 border-none h-auto"
+            className="w-full sm:w-auto min-w-0 whitespace-normal px-5 sm:px-12 py-4 sm:py-5 bg-primary-light text-white font-bold rounded-full text-base sm:text-xl hover:bg-secondary hover:scale-105 transition-all shadow-xl shadow-primary-light/20 border-none h-auto"
           >
             {p.more_cta}
           </MagnetizeButton>

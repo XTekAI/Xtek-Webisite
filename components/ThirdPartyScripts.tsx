@@ -16,6 +16,8 @@ export default function ThirdPartyScripts() {
     const [allowed, setAllowed] = useState<{ analytics: boolean; marketing: boolean } | null>(null);
 
     useEffect(() => {
+        // Keep SSR tracking-free, then initialize from browser storage and subscribe to consent changes.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setAllowed(effectiveConsent(readConsent()));
         const onChange = () => setAllowed(effectiveConsent(readConsent()));
         window.addEventListener(CONSENT_CHANGED_EVENT, onChange);

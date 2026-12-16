@@ -24,6 +24,7 @@ const Header: React.FC = () => {
   // Mobile menu: the Services row opens a list of the service pages in place.
   const [servicesOpen, setServicesOpen] = useState(false);
   const router = useRouter();
+  const pendingNavRef = React.useRef<string | null>(null);
 
   // Lock body scroll when menu is open to prevent background scrolling
   useEffect(() => {
@@ -35,7 +36,6 @@ const Header: React.FC = () => {
       document.body.style.width = '100%';
       document.body.style.top = `-${window.scrollY}px`;
     } else {
-      setServicesOpen(false);
       const scrollY = document.body.style.top;
       document.body.style.overflow = '';
       document.body.style.position = '';
@@ -48,7 +48,6 @@ const Header: React.FC = () => {
     }
   }, [isMenuOpen]);
 
-  const pendingNavRef = React.useRef<string | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -78,6 +77,7 @@ const Header: React.FC = () => {
     }
 
     setIsMenuOpen(false);
+    setServicesOpen(false);
 
     // If not on home page, navigate to home first then scroll
     // (except "contact" on pages that have their own contact form).
@@ -201,7 +201,7 @@ const Header: React.FC = () => {
           {/* Mobile Menu Button */}
           <button
             className="xl:hidden p-2.5 -mr-2.5 text-white relative z-[110]"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            onClick={() => { setServicesOpen(false); setIsMenuOpen(!isMenuOpen); }}
             aria-label={isMenuOpen ? (lang === 'es' ? 'Cerrar menú' : 'Close menu') : (lang === 'es' ? 'Abrir menú' : 'Open menu')}
           >
             {isMenuOpen ? (
@@ -322,13 +322,13 @@ const Header: React.FC = () => {
           ))}
         </div>
 
-        <a
+        <Link
           href="/#contact"
           onClick={(e) => { e.preventDefault(); closeMenuAndNavigate('contact'); }}
           className="mt-8 w-full py-4 bg-secondary !text-white rounded-full font-bold text-base text-center shadow-lg shadow-secondary/30"
         >
           {t.nav.cta}
-        </a>
+        </Link>
       </div>
     </header>
   );

@@ -80,6 +80,8 @@ const CookieConsent: React.FC = () => {
             // Honor the Global Privacy Control signal as an opt-out of analytics/marketing.
             saveConsent({ analytics: false, marketing: false });
         } else if (!stored && !OPT_OUT) {
+            // Browser-only consent is read after hydration; the server cannot know this preference.
+            // eslint-disable-next-line react-hooks/set-state-in-effect
             setVisible(true);
         }
 

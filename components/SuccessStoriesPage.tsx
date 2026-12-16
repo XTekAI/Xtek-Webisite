@@ -40,7 +40,7 @@ const SuccessStoryDetail: React.FC<{
               <span key={tag} className="px-3 py-1 bg-primary-light/30 backdrop-blur-md rounded-full text-[10px] font-bold uppercase tracking-widest">{tag}</span>
             ))}
           </div>
-          <h3 className="text-3xl font-bold mb-4">{client}</h3>
+          <h2 className="text-3xl font-bold mb-4">{client}</h2>
           <GoogleProfileBadge
             client={client}
             image={gbp}
@@ -51,7 +51,7 @@ const SuccessStoryDetail: React.FC<{
         </div>
       </div>
       <div className="p-8 lg:p-16">
-        <h2 className="text-primary-light font-bold uppercase tracking-widest text-sm mb-6">{labels.badge}</h2>
+        <p className="text-primary-light font-bold uppercase tracking-widest text-sm mb-6">{labels.badge}</p>
         <h3 className="text-4xl font-bold mb-8 leading-tight">{title}</h3>
 
         <div className="space-y-8">
@@ -96,7 +96,7 @@ const SuccessStoriesPage: React.FC = () => {
           </p>
         </div>
 
-        {t.testimonials.detailed_cases.map((caseStudy: any, index: number) => (
+        {t.testimonials.detailed_cases.map((caseStudy, index) => (
           <SuccessStoryDetail
             key={index}
             title={caseStudy.title}

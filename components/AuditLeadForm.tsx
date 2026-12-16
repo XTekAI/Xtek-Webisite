@@ -180,7 +180,7 @@ const AuditLeadForm: React.FC<{ lang: AuditLang; id?: string }> = ({ lang, id })
                         >
                             <Check className="w-8 h-8 text-accent" strokeWidth={2.5} />
                         </motion.div>
-                        <h3 className="text-3xl font-bold !text-white mb-3">{c.okTitle}</h3>
+                        <h2 className="text-3xl font-bold !text-white mb-3">{c.okTitle}</h2>
                         <p className="text-white/65 mb-8 leading-relaxed">{c.okText}</p>
                         <a
                             href={CONTACT.calendlyUrl}
@@ -231,7 +231,7 @@ const AuditLeadForm: React.FC<{ lang: AuditLang; id?: string }> = ({ lang, id })
                                 exit="exit"
                                 transition={{ duration: 0.45, ease: EASE }}
                             >
-                                <h3 className="text-2xl md:text-[1.75rem] font-bold !text-white leading-tight">{c.steps[step].t}</h3>
+                                <h2 className="text-2xl md:text-[1.75rem] font-bold !text-white leading-tight">{c.steps[step].t}</h2>
                                 <p className="text-white/55 text-sm mt-2 mb-6 leading-relaxed">{c.steps[step].h}</p>
 
                                 {step === 0 && (

@@ -1,10 +1,11 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import CtaButton from './CtaButton';
 import { useLanguage } from '../context/LanguageContext';
 import { serviceByHomeIndex } from '../content/services';
 import { saveServicesReturn, takeServicesReturn } from '../lib/serviceReturn';
+import styles from './ServicesX.module.css';
 
 // Services: the section stays on screen and, as you scroll, the XTEK "X" grows from the centre and
 // flips the screen to its negative (dark ↔ light) to reveal the next service. Everything is driven by
@@ -54,6 +55,7 @@ const ServicesX: React.FC = () => {
   const outlineRef = useRef<SVGSVGElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const [reduced, setReduced] = useState(false);
 
   const s = t.services as any; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -73,7 +75,10 @@ const ServicesX: React.FC = () => {
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReduced(mq.matches);
+    const update = () => setReduced(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
   }, []);
 
   useEffect(() => {
@@ -82,15 +87,16 @@ const ServicesX: React.FC = () => {
     if (!wrap) return;
 
     const size = () => {
-      wrap.style.height = `${(1 + (N - 1) * stepVh()) * 100}svh`;
+      wrap.style.height = `${(stageRef.current?.offsetHeight ?? window.innerHeight) + (N - 1) * stepVh() * window.innerHeight}px`;
     };
     size();
 
     let raf = 0;
+    let lastActive = -1;
     const render = () => {
       raf = 0;
       const vh = window.innerHeight;
-      const total = wrap.offsetHeight - vh;
+      const total = wrap.offsetHeight - (stageRef.current?.offsetHeight ?? vh);
       const p = total > 0 ? clamp01(-wrap.getBoundingClientRect().top / total) : 0;
       const seg = p * (N - 1);
       const i = Math.min(N - 2, Math.floor(seg));
@@ -101,6 +107,8 @@ const ServicesX: React.FC = () => {
 
       layerRefs.current.forEach((el, j) => {
         if (!el) return;
+        el.inert = j !== Math.min(N - 1, Math.round(seg));
+        el.setAttribute('aria-hidden', String(el.inert));
         if (j <= i) {
           el.style.visibility = j === i ? 'visible' : 'hidden';
           el.style.webkitMaskImage = el.style.maskImage = 'none';
@@ -156,11 +164,69 @@ const ServicesX: React.FC = () => {
         Array.from(navRef.current.children).forEach((b, j) => {
           (b as HTMLElement).style.opacity = j === cur ? '1' : '0.45';
           (b as HTMLElement).style.background = j === cur ? panels[cur].theme.chipBg : 'transparent';
+          if (j === cur) b.setAttribute('aria-current', 'step');
+          else b.removeAttribute('aria-current');
         });
+        if (cur !== lastActive && window.innerWidth < 768) {
+          const nav = navRef.current;
+          const active = nav.children[cur] as HTMLElement;
+          if (active) {
+            const button = active.getBoundingClientRect();
+            nav.scrollTo({ left: nav.scrollLeft + button.left - nav.getBoundingClientRect().left - (nav.clientWidth - button.width) / 2, behavior: 'smooth' });
+          }
+        }
       }
+      lastActive = cur;
+    };
+    let settleTimer: ReturnType<typeof setTimeout> | undefined;
+    let snapRaf = 0;
+    let snapping = false;
+    let touching = false;
+    let lastY = window.scrollY;
+    let direction = 1;
+    const cancelSnap = () => {
+      if (snapRaf) cancelAnimationFrame(snapRaf);
+      snapRaf = 0;
+      snapping = false;
+      if (settleTimer) clearTimeout(settleTimer);
+    };
+    const settle = () => {
+      if (touching || snapping) return;
+      const top = wrap.getBoundingClientRect().top + window.scrollY;
+      const distance = (wrap.offsetHeight - (stageRef.current?.offsetHeight ?? window.innerHeight)) / (N - 1);
+      const position = (window.scrollY - top) / distance;
+      // Only settle inside the sticky stage; entering and leaving the section stay native.
+      if (position < 0 || position > N - 1) return;
+      const nearest = Math.round(position);
+      if (Math.abs(position - nearest) * distance < 4) return;
+      const index = direction > 0 ? Math.ceil(position) : Math.floor(position);
+      const from = window.scrollY;
+      const target = top + index * distance;
+      const started = performance.now();
+      snapping = true;
+      const tick = (now: number) => {
+        const progress = clamp01((now - started) / 460);
+        window.scrollTo({ top: from + (target - from) * easeInOut(progress), behavior: 'instant' });
+        if (progress < 1) snapRaf = requestAnimationFrame(tick);
+        else { snapping = false; snapRaf = 0; }
+      };
+      snapRaf = requestAnimationFrame(tick);
+    };
+    const scheduleSettle = () => {
+      if (settleTimer) clearTimeout(settleTimer);
+      settleTimer = setTimeout(settle, 180);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(render);
+      const delta = window.scrollY - lastY;
+      if (!snapping && Math.abs(delta) > 1) direction = Math.sign(delta);
+      lastY = window.scrollY;
+      if (!snapping) scheduleSettle();
+    };
+    const onTouchStart = () => { touching = true; cancelSnap(); };
+    const onTouchEnd = () => { touching = false; scheduleSettle(); };
+    const onKey = (event: KeyboardEvent) => {
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) cancelSnap();
     };
     const onResize = () => {
       size();
@@ -169,6 +235,11 @@ const ServicesX: React.FC = () => {
     render();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize);
+    window.addEventListener('wheel', cancelSnap, { passive: true });
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchend', onTouchEnd, { passive: true });
+    window.addEventListener('touchcancel', onTouchEnd, { passive: true });
+    window.addEventListener('keydown', onKey);
 
     // Back from a service page: come back to that service.
     const back = takeServicesReturn();
@@ -182,6 +253,12 @@ const ServicesX: React.FC = () => {
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
+      window.removeEventListener('wheel', cancelSnap);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchend', onTouchEnd);
+      window.removeEventListener('touchcancel', onTouchEnd);
+      window.removeEventListener('keydown', onKey);
+      cancelSnap();
       if (raf) cancelAnimationFrame(raf);
       if (tid) clearTimeout(tid);
     };
@@ -209,11 +286,11 @@ const ServicesX: React.FC = () => {
     return (
       <div
         ref={(el) => { contentRefs.current[i] = el; }}
-        className="h-full w-full max-w-6xl mx-auto px-6 md:px-12 pt-24 pb-28 md:pb-16 flex flex-col md:flex-row items-start md:items-center justify-center gap-8 md:gap-16 will-change-transform"
+        className={`${styles.panel} h-full w-full max-w-6xl mx-auto px-6 md:px-12 pt-24 pb-28 md:pb-16 flex flex-col md:flex-row items-start md:items-center justify-center gap-8 md:gap-16 will-change-transform`}
         style={{ color: th.fg }}
       >
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-3 mb-5 md:mb-7" style={reveal(0)}>
+        <div className={`${styles.copy} flex-1 min-w-0`}>
+          <div className={`${styles.badge} flex items-center gap-3 mb-5 md:mb-7`} style={reveal(0)}>
             <span className="w-11 h-11 md:w-12 md:h-12 rounded-2xl flex items-center justify-center" style={{ background: th.chipBg, color: th.accent }}>
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6}><path strokeLinecap="round" strokeLinejoin="round" d={ICONS[i]} /></svg>
             </span>
@@ -223,32 +300,22 @@ const ServicesX: React.FC = () => {
           </div>
           <h3 className="text-[2rem] leading-[1.05] md:text-6xl font-bold tracking-tight" style={{ color: th.fg }}>
             {words.map((w, wi) => (
-              <span key={wi} className="inline-block mr-[0.25em]" style={reveal(0.04 * (wi + 1))}>{w}</span>
+              <React.Fragment key={wi}><span className="inline-block" style={reveal(0.04 * (wi + 1))}>{w}</span>{' '}</React.Fragment>
             ))}
             {b && (
               <span className="inline-block font-serif italic font-normal" style={{ ...reveal(0.04 * (words.length + 1)), color: th.accent }}>{b}</span>
             )}
           </h3>
           <p className="mt-4 md:mt-6 text-base md:text-xl leading-relaxed max-w-xl" style={{ ...reveal(0.2), color: th.muted }}>{p.desc}</p>
-          <div className="mt-6 md:mt-8" style={reveal(0.26)}>
-            {p.isCustom ? (
-              <a href="#contact" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-[#A7566A] font-bold hover:bg-white/90 transition-colors">
-                {p.cta} <span aria-hidden>→</span>
-              </a>
-            ) : (
-              <Link
-                href={p.href}
-                onClick={() => saveServicesReturn(i)}
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-bold transition-transform hover:scale-[1.03]"
-                style={th === LIGHT ? { background: '#00384B', color: '#fff' } : { background: '#fff', color: '#00384B' }}
-              >
-                {p.cta} <span aria-hidden>→</span>
-              </Link>
-            )}
+          <div className={`${styles.cta} mt-6 md:mt-8`} style={reveal(0.26)}>
+            <CtaButton href={p.href} onClick={p.isCustom ? undefined : () => saveServicesReturn(i)}
+              className="touch-pan-y focus-visible:ring-2 focus-visible:ring-current active:scale-[0.98]">
+              {p.cta}
+            </CtaButton>
           </div>
         </div>
         {p.items.length > 0 && (
-          <ul className="hidden md:block w-[38%] shrink-0 border-t" style={{ borderColor: th.line }}>
+          <ul className={`${styles.features} ${staticMode ? styles.staticFeatures : ''} hidden md:block w-[38%] shrink-0 border-t`} style={{ borderColor: th.line }}>
             {p.items.map((it, ii) => (
               <li key={it} className="flex items-center gap-4 py-4 border-b text-lg" style={{ ...reveal(0.22 + ii * 0.04), borderColor: th.line }}>
                 <svg className="w-5 h-5 shrink-0" viewBox="0 0 256 256" aria-hidden>{X_PATHS.map((d, k) => <path key={k} d={d} fill={k ? th.fg : th.accent} />)}</svg>
@@ -284,7 +351,7 @@ const ServicesX: React.FC = () => {
       </div>
 
       <div ref={wrapRef} className="relative" style={{ height: `${(1 + (N - 1) * 1.1) * 100}svh` }}>
-        <div className="sticky top-0 h-[100svh] overflow-hidden">
+        <div ref={stageRef} className="sticky top-0 h-[100svh] overflow-hidden">
           {panels.map((p, i) => (
             <div
               key={i}
@@ -318,13 +385,13 @@ const ServicesX: React.FC = () => {
 
           {/* Progress + jump to each service */}
           <div className="absolute bottom-0 inset-x-0 z-[50]">
-            <div ref={navRef} className="hidden md:flex flex-wrap max-w-6xl mx-auto px-12 pb-6 gap-2">
+            <div ref={navRef} role="navigation" className={`${styles.nav} flex overflow-x-auto md:overflow-visible md:flex-wrap max-w-6xl mx-auto px-6 md:px-12 pb-28 md:pb-6 gap-2`} aria-label={lang === 'es' ? 'Elegir servicio' : 'Choose a service'}>
               {panels.map((p, i) => (
                 <button
                   key={i}
                   type="button"
                   onClick={() => goTo(i)}
-                  className="text-[11px] font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full border border-current hover:!opacity-100 transition-opacity"
+                  className="shrink-0 text-[11px] font-semibold uppercase tracking-wider px-3 py-1.5 rounded-full border border-current hover:!opacity-100 hover:!bg-secondary hover:!text-white hover:border-secondary hover:-translate-y-0.5 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 transition-all duration-300"
                 >
                   {p.isCustom ? '+' : p.title.split(':')[0]}
                 </button>

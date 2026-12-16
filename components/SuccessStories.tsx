@@ -97,7 +97,7 @@ const SuccessStories: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
-          {t.testimonials.stories.map((story: any, index: number) => (
+          {t.testimonials.stories.map((story, index) => (
             <StoryItem
               key={index}
               title={story.title}
@@ -125,7 +125,7 @@ const SuccessStories: React.FC = () => {
         <div id="detailed-cases" className="pt-20">
           <h3 className="text-3xl font-bold mb-12 text-center gradient-text">{t.testimonials.detailed_cases_title}</h3>
 
-          {t.testimonials.detailed_cases.map((caseStudy: any, index: number) => (
+          {t.testimonials.detailed_cases.map((caseStudy, index) => (
             <CaseStudyDetail
               key={index}
               deepDive={deepDive}

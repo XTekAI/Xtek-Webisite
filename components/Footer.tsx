@@ -90,26 +90,26 @@ const Footer: React.FC = () => {
           </div>
 
           <div>
-            <h4 className="font-bold mb-6 text-sm uppercase tracking-widest text-primary-light">{t.footer.col1_title}</h4>
+            <h2 className="font-bold mb-6 text-sm uppercase tracking-widest text-primary-light">{t.footer.col1_title}</h2>
             <ul className="space-y-4 text-sm text-white/60">
               <li><Link href="/about" className="hover:text-accent transition-colors">{t.footer.col1_item1}</Link></li>
               <li><Link href="/services" className="hover:text-accent transition-colors">{t.footer.col1_item2}</Link></li>
-              <li><a href="/#blog" onClick={(e) => handleNavigation(e, 'blog')} className="hover:text-accent transition-colors">{t.footer.col1_item3}</a></li>
+              <li><Link href="/#blog" onClick={(e) => handleNavigation(e, 'blog')} className="hover:text-accent transition-colors">{t.footer.col1_item3}</Link></li>
               <li><Link href="/products" className="hover:text-accent transition-colors">{t.nav.products}</Link></li>
               <li><Link href="/next-horizon" className="hover:text-accent transition-colors flex items-center gap-1.5">Next Horizon <svg className="w-3 h-3 text-primary-light" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg></Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-bold mb-6 text-sm uppercase tracking-widest text-primary-light">{t.footer.col2_title}</h4>
+            <h2 className="font-bold mb-6 text-sm uppercase tracking-widest text-primary-light">{t.footer.col2_title}</h2>
             <ul className="space-y-4 text-sm text-white/60">
-              <li><a href="/#contact" onClick={(e) => handleNavigation(e, 'contact')} className="hover:text-accent transition-colors">{t.footer.col2_item1}</a></li>
-              <li><a href="/#contact" onClick={(e) => handleNavigation(e, 'contact')} className="hover:text-accent transition-colors">{t.footer.col2_item3}</a></li>
+              <li><Link href="/#contact" onClick={(e) => handleNavigation(e, 'contact')} className="hover:text-accent transition-colors">{t.footer.col2_item1}</Link></li>
+              <li><Link href="/#contact" onClick={(e) => handleNavigation(e, 'contact')} className="hover:text-accent transition-colors">{t.footer.col2_item3}</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-bold mb-6 text-sm uppercase tracking-widest text-primary-light">{t.footer.contact_title}</h4>
+            <h2 className="font-bold mb-6 text-sm uppercase tracking-widest text-primary-light">{t.footer.contact_title}</h2>
             <ul className="space-y-4 text-sm text-white/60">
               <li>
                 <a
@@ -130,7 +130,7 @@ const Footer: React.FC = () => {
           </div>
 
           <div>
-            <h4 className="font-bold mb-6 text-sm uppercase tracking-widest text-primary-light">{t.footer.col3_title}</h4>
+            <h2 className="font-bold mb-6 text-sm uppercase tracking-widest text-primary-light">{t.footer.col3_title}</h2>
             <ul className="space-y-4 text-sm text-white/60">
               <li><Link href={LEGAL_PATHS[lang].terms} className="hover:text-accent transition-colors">{t.footer.col3_item1}</Link></li>
               <li><Link href={LEGAL_PATHS[lang].sms} className="hover:text-accent transition-colors">{t.footer.sms_terms}</Link></li>
@@ -143,7 +143,7 @@ const Footer: React.FC = () => {
 
         {/* One link per service page (internal linking for SEO) */}
         <nav aria-label={t.nav.services} className="pb-10 mb-8 border-t border-white/5 pt-8">
-          <h4 className="font-bold mb-5 text-sm uppercase tracking-widest text-primary-light">{t.nav.services}</h4>
+          <h2 className="font-bold mb-5 text-sm uppercase tracking-widest text-primary-light">{t.nav.services}</h2>
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-1 text-sm text-white/60">
             {services.map((s) => (
               <li key={s.slug}>

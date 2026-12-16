@@ -24,7 +24,6 @@ const BlogPost: React.FC = () => {
     const params = useParams<{ slug: string }>();
     const slug = params?.slug;
     const router = useRouter();
-    // @ts-ignore
     const { t, lang } = useLanguage();
     const post = getPostBySlug(slug || '', lang);
 

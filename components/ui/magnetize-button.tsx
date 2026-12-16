@@ -39,6 +39,8 @@ function MagnetizeButton({
             x: Math.random() * 360 - 180,
             y: Math.random() * 360 - 180,
         }));
+        // Random positions are initialized only after hydration to keep SSR and client markup identical.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setParticles(newParticles);
         setIsMounted(true);
     }, [particleCount]);

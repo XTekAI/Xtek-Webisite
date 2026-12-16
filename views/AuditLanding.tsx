@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { motion, useInView, useReducedMotion, useScroll, useSpring, useTransform, type Variants } from 'framer-motion';
 import { ArrowUpRight, Check, ChevronDown, Minus, Play } from 'lucide-react';
 import AuditLeadForm from '../components/AuditLeadForm';
+import FounderPortrait from '../components/FounderPortrait';
 import { scrollToSection } from '../lib/navigation';
 import { GOOGLE_PROFILE_URL } from '../lib/seo';
 import {
@@ -563,18 +564,19 @@ const Founder: React.FC<{ lang: AuditLang }> = ({ lang }) => {
         <section className="py-20 md:py-32 px-4 md:px-6">
             <Reveal className="mx-auto max-w-4xl">
                 <div className="rounded-[2.4rem] p-2 bg-white/[0.04] border border-white/10">
-                    <div className="relative overflow-hidden rounded-[calc(2.4rem-0.5rem)] bg-gradient-to-br from-secondary/25 via-primary to-primary-light/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.12)] p-8 md:p-14">
+                    <div className="relative overflow-hidden rounded-[calc(2.4rem-0.5rem)] bg-gradient-to-br from-secondary/25 via-primary to-primary-light/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.12)] grid md:grid-cols-[0.8fr_1.2fr]">
+                        <FounderPortrait className="aspect-[4/5] md:aspect-auto md:min-h-[32rem]" sizes="(max-width: 768px) 100vw, 360px" />
+                        <div className="relative p-8 md:p-10">
                         <span aria-hidden className="absolute -top-6 right-6 font-serif italic text-[10rem] leading-none text-white/[0.06] select-none">&ldquo;</span>
                         <Eyebrow>{c.eyebrow}</Eyebrow>
                         <p className="mt-8 text-xl md:text-2xl leading-relaxed text-white/90 font-medium">{c.p1}</p>
                         <p className="mt-5 text-base md:text-lg leading-relaxed text-white/65">{c.p2}</p>
                         <div className="mt-10 flex items-center gap-4">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src="/brand/xtek-simbolo-negativo.svg" alt="" className="w-12 h-12 rounded-full bg-white/10 p-2" />
                             <div>
                                 <p className="font-serif italic text-2xl text-accent leading-none">{c.name}</p>
                                 <p className="mt-1 text-sm text-white/55">{c.role}</p>
                             </div>
+                        </div>
                         </div>
                     </div>
                 </div>

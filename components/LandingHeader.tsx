@@ -7,6 +7,7 @@ import { homeHref } from '../lib/navigation';
 import { handleSmoothScroll } from '../lib/utils';
 import { MagnetizeButton } from './ui/magnetize-button';
 import UrgencyBanner from './UrgencyBanner';
+import Link from 'next/link';
 
 const LandingHeader: React.FC = () => {
     const [isScrolled, setIsScrolled] = useState(false);
@@ -33,9 +34,9 @@ const LandingHeader: React.FC = () => {
             <UrgencyBanner />
             <header className={`transition-all duration-500 ${isScrolled ? 'bg-primary/95 backdrop-blur-lg py-2 shadow-2xl' : 'bg-transparent py-4'}`}>
                 <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-                    <a href="/" onClick={goHome} aria-label="Xtek AI" className="flex items-center gap-3 group">
+                    <Link href="/" onClick={goHome} aria-label="Xtek AI" className="flex items-center gap-3 group">
                         <img src="/brand/xtek-horizontal-negativo.svg" alt="XTEK AI" width={164} height={50} className="h-10 md:h-12 w-auto transition-transform group-hover:scale-105" />
-                    </a>
+                    </Link>
 
                     <MagnetizeButton
                         onClick={(e) => handleSmoothScroll(e, 'contact')}
