@@ -247,7 +247,10 @@ const rise = (d = 0) => ({
 });
 
 /** Headline: every line but the last in Inter, the last in Playfair italic. */
-function Headline({ lines, className = '', size = 'lg' }: { lines: string[]; className?: string; size?: 'md' | 'lg' | 'xl' }) {
+// Chapters whose background is mostly coral use a rose accent so the italic line doesn't blend in.
+const ROSE = '#F7A8C4';
+
+function Headline({ lines, className = '', size = 'lg', accent }: { lines: string[]; className?: string; size?: 'md' | 'lg' | 'xl'; accent?: string }) {
     const cls = size === 'xl' ? 'text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[5.4rem]'
         : size === 'md' ? 'text-[2rem] leading-[1.05] sm:text-4xl lg:text-5xl'
         : 'text-[2.1rem] leading-[1.05] sm:text-5xl lg:text-6xl';
@@ -256,6 +259,7 @@ function Headline({ lines, className = '', size = 'lg' }: { lines: string[]; cla
             {lines.map((l, k) => (
                 <span key={k} className="block overflow-hidden pb-[0.08em]">
                     <motion.span className={`block ${k === lines.length - 1 ? 'font-serif font-medium italic text-[#FF9C80]' : ''}`}
+                        style={k === lines.length - 1 && accent ? { color: accent } : undefined}
                         initial={{ y: '105%' }} animate={{ y: 0 }} transition={{ duration: 0.8, delay: 0.1 + k * 0.09, ease: EASE }}>
                         {l}
                     </motion.span>
@@ -687,7 +691,7 @@ function Reviews({ lang }: ChapterProps) {
     return (
         <div className="grid w-full grid-cols-1 items-center [&>*]:min-w-0 gap-12 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
-                <Headline lines={REVIEWS.title[lang]} />
+                <Headline lines={REVIEWS.title[lang]} accent={ROSE} />
                 <motion.div {...rise(0.4)} className="mt-8 flex items-center gap-5">
                     <span className="text-7xl font-bold tracking-tight md:text-8xl">{REVIEWS.profile.rating}</span>
                     <span>
@@ -719,7 +723,7 @@ function Packages({ t, lang }: ChapterProps) {
     return (
         <div className="w-full">
             <div className="text-center">
-                <Headline lines={PACKAGES_COPY.title[lang]} size="md" />
+                <Headline lines={PACKAGES_COPY.title[lang]} size="md" accent={ROSE} />
             </div>
             <div className="mt-6 grid items-stretch gap-4 lg:grid-cols-3">
                 {PACKAGES.map((p, k) => (
@@ -774,7 +778,10 @@ function Close({ t, lang }: ChapterProps) {
             <motion.p {...rise(0.4)} className="mx-auto mt-6 max-w-xl text-base text-white/70 md:text-lg">{t(CLOSE.sub)}</motion.p>
             <motion.div {...rise(0.55)} className="mt-10 flex flex-col flex-wrap items-center justify-center gap-3 sm:flex-row">
                 <a href={`tel:${CONTACT.tel}`} className={`${btn} bg-[#A7566A] shadow-[0_10px_40px_rgba(167,86,106,0.45)] hover:bg-[#FF7A59]`}>{t(CLOSE.call)} · {CONTACT.phone}</a>
-                <a href={`https://wa.me/${CONTACT.tel.replace('+', '')}`} target="_blank" rel="noopener" className={`${btn} liquid-glass !rounded-full hover:bg-white/10`}><span className="relative z-10">{t(CLOSE.whatsapp)}</span></a>
+                <a href={`https://wa.me/${CONTACT.tel.replace('+', '')}`} target="_blank" rel="noopener" className={`${btn} bg-[#25D366] text-[#073B2A] shadow-[0_10px_40px_rgba(37,211,102,0.35)] hover:bg-[#1ebe5b]`}>
+                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z" /></svg>
+                    {t(CLOSE.whatsapp)}
+                </a>
                 <a href={`sms:${CONTACT.tel}`} className={`${btn} liquid-glass !rounded-full hover:bg-white/10`}><span className="relative z-10">{t(CLOSE.text)}</span></a>
                 <a href={`mailto:${CONTACT.email}`} className={`${btn} liquid-glass !rounded-full hover:bg-white/10`}><span className="relative z-10">{t(CLOSE.email)}</span></a>
             </motion.div>
