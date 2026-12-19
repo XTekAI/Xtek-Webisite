@@ -772,8 +772,9 @@ function Close({ t, lang }: ChapterProps) {
         <div className="w-full text-center">
             <Headline lines={CLOSE.title[lang]} size="xl" />
             <motion.p {...rise(0.4)} className="mx-auto mt-6 max-w-xl text-base text-white/70 md:text-lg">{t(CLOSE.sub)}</motion.p>
-            <motion.div {...rise(0.55)} className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <motion.div {...rise(0.55)} className="mt-10 flex flex-col flex-wrap items-center justify-center gap-3 sm:flex-row">
                 <a href={`tel:${CONTACT.tel}`} className={`${btn} bg-[#A7566A] shadow-[0_10px_40px_rgba(167,86,106,0.45)] hover:bg-[#FF7A59]`}>{t(CLOSE.call)} · {CONTACT.phone}</a>
+                <a href={`https://wa.me/${CONTACT.tel.replace('+', '')}`} target="_blank" rel="noopener" className={`${btn} liquid-glass !rounded-full hover:bg-white/10`}><span className="relative z-10">{t(CLOSE.whatsapp)}</span></a>
                 <a href={`sms:${CONTACT.tel}`} className={`${btn} liquid-glass !rounded-full hover:bg-white/10`}><span className="relative z-10">{t(CLOSE.text)}</span></a>
                 <a href={`mailto:${CONTACT.email}`} className={`${btn} liquid-glass !rounded-full hover:bg-white/10`}><span className="relative z-10">{t(CLOSE.email)}</span></a>
             </motion.div>

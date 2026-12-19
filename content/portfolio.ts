@@ -253,6 +253,7 @@ export const CLOSE = {
     },
     call: { es: 'Llamar', en: 'Call' },
     text: { es: 'Enviar mensaje', en: 'Send a text' },
+    whatsapp: { es: 'Escribir por WhatsApp', en: 'Message on WhatsApp' },
     email: { es: 'Escribir por email', en: 'Send an email' },
     sign: { es: 'Lisandro Orellana · Fundador, Xtek AI', en: 'Lisandro Orellana · Founder, Xtek AI' },
 };
