@@ -201,12 +201,46 @@ export default function PortfolioDeck() {
                 </motion.div>
             </AnimatePresence>
 
+            {/* When a chapter is taller than the screen (mostly on phones), hint that there is more below */}
+            <ScrollHint scrollRef={scrollRef} label={lang === 'es' ? 'Hay más abajo' : 'More below'} />
+
             {/* Desktop: quiet side arrows, so the bottom of the screen stays free */}
             <div className="pointer-events-none absolute inset-y-0 left-0 right-0 z-20 hidden items-center justify-between px-4 lg:flex">
                 <span className="pointer-events-auto"><NavBtn label={t(UI.prev)} onClick={() => go(idx - 1)} disabled={idx === 0} dir="prev" round /></span>
                 <span className="pointer-events-auto"><NavBtn label={t(UI.next)} onClick={() => go(idx + 1)} disabled={idx === last} dir="next" round /></span>
             </div>
         </div>
+    );
+}
+
+function ScrollHint({ scrollRef, label }: { scrollRef: React.RefObject<HTMLDivElement | null>; label: string }) {
+    const [more, setMore] = useState(false);
+    useEffect(() => {
+        // The chapter element is replaced on every change, so check it on a light timer instead of binding listeners.
+        const check = () => {
+            const el = scrollRef.current;
+            setMore(!!el && el.scrollHeight - el.clientHeight - el.scrollTop > 48);
+        };
+        const timer = window.setInterval(check, 300);
+        return () => window.clearInterval(timer);
+    }, [scrollRef]);
+    return (
+        <AnimatePresence>
+            {more && (
+                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.4 }}
+                    className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex h-28 items-end justify-center bg-gradient-to-t from-[#001c26] via-[#001c26]/70 to-transparent pb-5">
+                    <button type="button" aria-label={label}
+                        onClick={() => scrollRef.current?.scrollBy({ top: scrollRef.current.clientHeight * 0.7, behavior: 'smooth' })}
+                        className="liquid-glass pointer-events-auto !rounded-full flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white/85">
+                        <span className="relative z-10">{label}</span>
+                        <motion.svg viewBox="0 0 20 20" className="relative z-10 h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.2}
+                            animate={{ y: [0, 3, 0] }} transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}>
+                            <path d="M5 8l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
+                        </motion.svg>
+                    </button>
+                </motion.div>
+            )}
+        </AnimatePresence>
     );
 }
 
@@ -735,7 +769,7 @@ function Packages({ t, lang }: ChapterProps) {
             <div className="text-center">
                 <Headline lines={PACKAGES_COPY.title[lang]} size="md" accent={ROSE} />
             </div>
-            <div className="mt-6 grid items-stretch gap-4 lg:grid-cols-3">
+            <div className="mt-5 grid items-stretch gap-4 lg:grid-cols-3">
                 {PACKAGES.map((p, k) => (
                     <motion.div key={p.key} {...rise(0.3 + k * 0.1)}
                         className={`liquid-glass relative flex flex-col p-5 md:p-6 ${p.featured ? 'shadow-[0_0_0_1.5px_#FF7A59,0_30px_80px_rgba(255,122,89,0.25)]' : ''}`}>
@@ -747,8 +781,8 @@ function Packages({ t, lang }: ChapterProps) {
                                 <span className="text-4xl font-bold tracking-tight">{p.price}</span>
                                 <span className="pb-1 text-[13px] text-white/60">{t(p.priceNote)}</span>
                             </div>
-                            <p className="mt-1 text-[13px] font-medium text-[#8fd3ea]">{t(p.monthly)}</p>
-                            {p.split ? <span className="mt-2 inline-flex w-fit rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold text-white/75">{t(PACKAGES_COPY.split)}</span> : <span aria-hidden className="mt-2 hidden h-[26px] lg:block" />}
+                            {p.monthly && <p className="mt-1 text-[13px] font-medium text-[#8fd3ea]">{t(p.monthly)}</p>}
+                            {p.split ? <span className="mt-2 inline-flex w-fit rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold text-white/75">{t(PACKAGES_COPY.split)}</span> : !p.monthly && <span aria-hidden className="mt-2 hidden h-[26px] lg:block" />}
                             <ul className="mt-3 flex-1 space-y-1.5 border-t border-white/10 pt-3">
                                 {p.items.map((it, j) => (
                                     <li key={j} className="flex gap-2.5 text-[13px] leading-snug text-white/85">
@@ -766,14 +800,16 @@ function Packages({ t, lang }: ChapterProps) {
                     </motion.div>
                 ))}
             </div>
-            <motion.div {...rise(0.7)} className="mt-4 grid gap-3 md:grid-cols-[auto_1fr_1fr_1.35fr] md:items-stretch">
-                <p className="self-center text-xs font-semibold uppercase tracking-[0.2em] text-[#8fd3ea] md:max-w-[9rem] md:pr-2">{t(PACKAGES_COPY.addonsTitle)}</p>
-                {ADDONS.map((a, k) => (
-                    <div key={k} className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-2.5">
-                        <span className="text-[13px] leading-snug text-white/85">{t(a.name)}</span>
-                        <span className="shrink-0 text-[13px] font-bold">{t(a.price)}</span>
-                    </div>
-                ))}
+            <motion.div {...rise(0.7)} className="mt-4">
+                <p className="mb-2 text-center text-xs font-semibold uppercase tracking-[0.2em] text-[#8fd3ea]">{t(PACKAGES_COPY.addonsTitle)}</p>
+                <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+                    {ADDONS.map((a, k) => (
+                        <div key={k} className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-2.5 lg:gap-2 lg:px-3.5">
+                            <span className="text-[12.5px] leading-snug text-white/85">{t(a.name)}</span>
+                            <span className="shrink-0 text-right text-[13px] font-bold lg:max-w-[5.5rem]">{t(a.price)}</span>
+                        </div>
+                    ))}
+                </div>
             </motion.div>
             <motion.p {...rise(0.8)} className="mt-3 text-center text-xs text-white/45">{t(PACKAGES_COPY.foot)}</motion.p>
         </div>

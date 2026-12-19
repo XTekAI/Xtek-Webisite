@@ -194,7 +194,7 @@ export const REVIEWS = {
 };
 
 export type Package = {
-    key: string; name: T; for: T; price: string; priceNote: T; monthly: T; featured?: boolean; badge?: T; split?: boolean; highlight?: T; items: T[];
+    key: string; name: T; for: T; price: string; priceNote: T; monthly?: T; featured?: boolean; badge?: T; split?: boolean; highlight?: T; items: T[];
 };
 
 export const PACKAGES_COPY = {
@@ -202,10 +202,10 @@ export const PACKAGES_COPY = {
     oneTime: { es: 'pago único', en: 'one-time' },
     from: { es: 'desde', en: 'from' },
     split: { es: '50% al iniciar · 50% al entregar', en: '50% to start · 50% on delivery' },
-    addonsTitle: { es: 'Agrega cuando quieras', en: 'Add any time' },
+    addonsTitle: { es: 'Mensual, solo si lo quieres', en: 'Monthly, only if you want it' },
     foot: {
-        es: 'Precios en USD. Lo mensual es opcional: lo activas solo si lo quieres. La inversión en anuncios se paga directo a Meta.',
-        en: 'Prices in USD. Monthly plans are optional: turn them on only if you want them. Ad spend is paid directly to Meta.',
+        es: 'Precios en USD. Los créditos de IA y APIs, y la inversión en anuncios, los pagas directo a cada proveedor.',
+        en: 'Prices in USD. AI and API credits and ad spend are paid directly to each provider.',
     },
 };
 
@@ -214,19 +214,18 @@ export const PACKAGES: Package[] = [
     { key: 'presencia', name: { es: 'Presencia Digital', en: 'Digital Presence' }, split: true,
       for: { es: 'Para negocios que todavía no aparecen en Google.', en: 'For businesses that do not show up on Google yet.' },
       price: '$897', priceNote: { es: 'pago único', en: 'one-time' },
-      monthly: { es: 'Mantenimiento opcional: $55/mes · $75 con voz IA', en: 'Optional upkeep: $55/mo · $75 with AI voice' },
       items: [
         { es: 'Diseño de página web bilingüe', en: 'Bilingual website design' },
         { es: 'Hosting y dominio incluidos el primer año', en: 'Hosting and domain included for the first year' },
         { es: 'Google Business Profile configurado y optimizado', en: 'Google Business Profile set up and optimized' },
         { es: 'Conexión con Instagram y Facebook', en: 'Instagram and Facebook connected' },
         { es: 'SEO, AEO y GEO profesional: que te encuentren Google y las IA', en: 'Professional SEO, AEO and GEO: found by Google and by AI' },
-        { es: 'Formularios conectados a tu base de datos de clientes', en: 'Forms connected to your lead database' } ] },
+        { es: 'Formularios conectados a tu base de datos de clientes', en: 'Forms connected to your lead database' },
+        { es: 'De regalo: 1 video editado + 3 posts', en: 'Bonus: 1 edited video + 3 posts' } ] },
     { key: 'crecimiento', name: { es: 'Crecimiento Automatizado', en: 'Automated Growth' }, featured: true, split: true,
       badge: { es: 'El más elegido', en: 'Most popular' },
       for: { es: 'Para atender, agendar y ordenar el negocio sin estar pegado al teléfono.', en: 'To answer, book and organize the business without living on your phone.' },
       price: '$1,797', priceNote: { es: 'pago único', en: 'one-time' },
-      monthly: { es: 'Mantenimiento opcional: desde $97/mes', en: 'Optional upkeep: from $97/mo' },
       items: [
         { es: 'Todo lo de Presencia Digital', en: 'Everything in Digital Presence' },
         { es: 'Auditoría completa de tus procesos administrativos y de venta', en: 'Full audit of your admin and sales processes' },
@@ -250,9 +249,12 @@ export const PACKAGES: Package[] = [
         { es: 'Una inversión a largo plazo: al terminar, tu negocio lo maneja solo', en: 'A long-term investment: when we finish, you run it all yourself' } ] },
 ];
 
+// Monthly options (owner 2026-12-18): API/AI credits are always paid by the client, never by XTEK.
 export const ADDONS: { name: T; price: T }[] = [
-    { name: { es: '5 videos + 5 posts al mes', en: '5 videos + 5 posts a month' }, price: { es: '$350/mes', en: '$350/mo' } },
-    { name: { es: '10 videos + 10 posts al mes', en: '10 videos + 10 posts a month' }, price: { es: '$495/mes', en: '$495/mo' } },
+    { name: { es: 'Mantenimiento básico de tu web', en: 'Basic website upkeep' }, price: { es: '$55/mes', en: '$55/mo' } },
+    { name: { es: 'Mantenimiento + agente de voz IA', en: 'Upkeep + AI voice agent' }, price: { es: '$75/mes', en: '$75/mo' } },
+    { name: { es: '5 videos + 5 posts + mantenimiento', en: '5 videos + 5 posts + upkeep' }, price: { es: '$350/mes', en: '$350/mo' } },
+    { name: { es: '10 videos + 10 posts + mantenimiento', en: '10 videos + 10 posts + upkeep' }, price: { es: '$495/mes', en: '$495/mo' } },
     { name: { es: 'Anuncios en Facebook e Instagram', en: 'Facebook & Instagram ads' }, price: { es: '$300/mes + inversión', en: '$300/mo + ad spend' } },
 ];
 
