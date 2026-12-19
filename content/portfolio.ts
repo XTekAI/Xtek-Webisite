@@ -174,12 +174,23 @@ export const REVIEWS = {
     title: { es: ['Lo que dicen', 'nuestros clientes'], en: ['What our', 'clients say'] },
     profile: { rating: '5.0', count: '8' },
     googleLabel: { es: 'reseñas en Google', en: 'Google reviews' },
+    // Google reviews: English originals, Spanish translations. Star-only reviews have no text.
     items: [
-        { author: 'Jose lopez', text: 'Excellent work. Very professional, creative, and attentive to every detail. The website is modern, fast, and has a very attractive design. 100% recommended for any individual or business needing a professional website.' },
-        { author: 'Charmander Gamer51', note: 'Inked City Tattoos', text: "Excellent work, very professional, and I'm grateful for the work you've done for our tattoo studio, Inked City Tattoos. You've helped us a lot." },
-        { author: 'Franklin Zambrano', note: 'Local Guide', text: 'Fantastic and great to work with. I highly recommend Lisandro for all your digital marketing needs.' },
-        { author: 'elisa lopez', text: 'Great service! They helped me grow and organize my small business.' },
-    ],
+        { author: 'Jose lopez', text: {
+            en: 'Excellent work. Very professional, creative, and attentive to every detail. The website is modern, fast, and has a very attractive design. 100% recommended for any individual or business needing a professional website.',
+            es: 'Excelente trabajo. Muy profesional, creativo y atento a cada detalle. La página web es moderna, rápida y tiene un diseño muy atractivo. 100% recomendado para cualquier persona o negocio que necesite una página web profesional.' } },
+        { author: 'Charmander Gamer51', note: 'Inked City Tattoos', text: {
+            en: "Excellent work, very professional, and I'm grateful for the work you've done for our tattoo studio, Inked City Tattoos. You've helped us a lot.",
+            es: 'Excelente trabajo, muy profesional. Agradezco el trabajo que hicieron para nuestro estudio de tatuajes, Inked City Tattoos. Nos han ayudado mucho.' } },
+        { author: 'Franklin Zambrano', note: 'Local Guide', text: {
+            en: 'Fantastic and great to work with. I highly recommend Lisandro for all your digital marketing needs.',
+            es: 'Fantástico, un gusto trabajar con él. Recomiendo mucho a Lisandro para todo lo que necesites de marketing digital.' } },
+        { author: 'elisa lopez', text: {
+            en: 'Great service! They helped me grow and organize my small business.',
+            es: '¡Excelente servicio! Me ayudaron a hacer crecer y organizar mi pequeño negocio.' } },
+        { author: 'Maxi Menatv' },
+        { author: 'Emanuel Argueta' },
+    ] as { author: string; note?: string; text?: T }[],
 };
 
 export type Package = {

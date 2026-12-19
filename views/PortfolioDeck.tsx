@@ -687,7 +687,7 @@ function Flow({ t, lang }: ChapterProps) {
     );
 }
 
-function Reviews({ lang }: ChapterProps) {
+function Reviews({ t, lang }: ChapterProps) {
     return (
         <div className="grid w-full grid-cols-1 items-center [&>*]:min-w-0 gap-12 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
@@ -699,15 +699,25 @@ function Reviews({ lang }: ChapterProps) {
                         <span className="mt-1 block text-sm text-white/65">{REVIEWS.profile.count} {lang === 'es' ? REVIEWS.googleLabel.es : REVIEWS.googleLabel.en} · XTek AI LLC</span>
                     </span>
                 </motion.div>
-                {lang === 'es' && <motion.p {...rise(0.5)} className="mt-4 text-xs text-white/40">Reseñas originales de Google, en inglés.</motion.p>}
+                {/* Star-only reviews (no comment): compact pills under the rating. */}
+                <motion.div {...rise(0.5)} className="mt-6 flex flex-wrap gap-2">
+                    {REVIEWS.items.filter((r) => !r.text).map((r) => (
+                        <span key={r.author} className="liquid-glass !rounded-full inline-flex items-center gap-2 px-3.5 py-2 text-sm">
+                            <span className="relative z-10 grid h-6 w-6 place-items-center rounded-full bg-gradient-to-br from-[#057BA3] to-[#A7566A] text-[11px] font-bold uppercase">{r.author[0]}</span>
+                            <span className="relative z-10 font-semibold">{r.author}</span>
+                            <Stars className="relative z-10 h-3.5 w-3.5" />
+                        </span>
+                    ))}
+                </motion.div>
+                {lang === 'es' && <motion.p {...rise(0.55)} className="mt-4 text-xs text-white/40">Reseñas de Google, traducidas del inglés.</motion.p>}
             </div>
             <div className="columns-1 gap-4 sm:columns-2">
-                {REVIEWS.items.map((r, k) => (
+                {REVIEWS.items.filter((r) => r.text).map((r, k) => (
                     <motion.figure key={r.author} {...rise(0.3 + k * 0.1)} className="liquid-glass mb-4 break-inside-avoid p-5">
                         <div className="relative z-10">
                             <Stars />
-                            <blockquote className="mt-3 text-[15px] leading-relaxed text-white/85">“{r.text}”</blockquote>
-                            <figcaption className="mt-4 flex items-center gap-3">
+                            {r.text && <blockquote className="mt-3 text-[15px] leading-relaxed text-white/85">“{t(r.text)}”</blockquote>}
+                            <figcaption className={`${r.text ? 'mt-4' : 'mt-3'} flex items-center gap-3`}>
                                 <span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-[#057BA3] to-[#A7566A] text-sm font-bold uppercase">{r.author[0]}</span>
                                 <span><span className="block text-sm font-semibold">{r.author}</span>{r.note && <span className="block text-xs text-white/50">{r.note}</span>}</span>
                             </figcaption>
