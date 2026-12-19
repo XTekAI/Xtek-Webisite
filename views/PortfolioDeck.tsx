@@ -8,8 +8,8 @@ import { LEGAL_PATHS } from '../content/legal';
 import { openCookieSettings } from '../lib/consent';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
-    ADDONS, CHAPTERS, CLOSE, CONTACT, FLOW, FLOW_COPY, GBP, GOOGLE_COPY, IDEAS, INTRO, PACKAGES, PACKAGES_COPY,
-    PILLARS, REELS, REVIEWS, SITES, STEPS, UI, VIDEOS_COPY, VOICE_COPY, WEBS_COPY, type Lang,
+    ADDONS, CHAPTERS, CLOSE, CONTACT, FLOW, FLOW_COPY, GBP, GOOGLE_COPY, IDEAS, INTRO, KIOSIVA, LOYAL_CARDS, LOYALINK,
+    PACKAGES, PACKAGES_COPY, PILLARS, PRODUCTS_COPY, REELS, REVIEWS, SITES, STEPS, UI, VIDEOS_COPY, VOICE_COPY, WEBS_COPY, type Lang,
 } from '../content/portfolio';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -19,7 +19,7 @@ const SITE_ORIGIN = 'https://www.xtekai.com';
 const MOODS: [string, string, string][] = [
     ['#057BA3', '#A7566A', '#00384B'], ['#057BA3', '#0b5d7a', '#A7566A'], ['#0b5d7a', '#FF7A59', '#057BA3'],
     ['#057BA3', '#A7566A', '#0b5d7a'], ['#1a73e8', '#057BA3', '#34a853'], ['#A7566A', '#FF7A59', '#057BA3'],
-    ['#057BA3', '#7fd3ff', '#A7566A'], ['#0b5d7a', '#057BA3', '#FF7A59'], ['#A7566A', '#057BA3', '#FF7A59'],
+    ['#057BA3', '#7fd3ff', '#A7566A'], ['#0b5d7a', '#057BA3', '#FF7A59'], ['#14B886', '#057BA3', '#A7566A'], ['#A7566A', '#057BA3', '#FF7A59'],
     ['#FF7A59', '#A7566A', '#057BA3'], ['#057BA3', '#A7566A', '#FF7A59'],
 ];
 const ORB_POS = [
@@ -147,10 +147,10 @@ export default function PortfolioDeck() {
                 <div className="flex items-center justify-between gap-4 px-5 pb-2 pt-4 md:px-8 lg:pt-5">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src="/brand/xtek-horizontal-negativo.svg" alt="Xtek AI" className="h-6 w-auto shrink-0 md:h-7" draggable={false} />
-                    <nav className="liquid-glass hidden !rounded-full p-1 lg:flex" aria-label={lang === 'es' ? 'Capítulos' : 'Chapters'}>
+                    <nav className="liquid-glass hidden !rounded-full p-1 xl:flex" aria-label={lang === 'es' ? 'Capítulos' : 'Chapters'}>
                         {CHAPTERS.map((c, k) => (
                             <button key={c.id} onClick={() => go(k)} aria-current={k === idx ? 'step' : undefined}
-                                className={`relative z-10 whitespace-nowrap rounded-full px-3 py-1.5 text-[12px] font-medium transition-colors xl:px-3.5 ${k === idx ? 'text-[#00384B]' : 'text-white/60 hover:text-white'}`}>
+                                className={`relative z-10 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[12px] font-medium transition-colors 2xl:px-3.5 ${k === idx ? 'text-[#00384B]' : 'text-white/60 hover:text-white'}`}>
                                 {k === idx && <motion.span layoutId="chapter-pill" className="absolute inset-0 -z-10 rounded-full bg-white" transition={{ type: 'spring', stiffness: 420, damping: 36 }} />}
                                 {t(c.label)}
                             </button>
@@ -170,8 +170,8 @@ export default function PortfolioDeck() {
                         </div>
                     </div>
                 </div>
-                {/* Phones and tablets: current chapter with back / next */}
-                <div className="flex items-center gap-3 px-5 pb-2 lg:hidden">
+                {/* Phones, tablets and small laptops: current chapter with back / next */}
+                <div className="flex items-center gap-3 px-5 pb-2 xl:hidden">
                     <NavBtn label={t(UI.prev)} onClick={() => go(idx - 1)} disabled={idx === 0} dir="prev" />
                     <span className="min-w-0 flex-1 truncate text-center text-sm font-semibold">{t(CHAPTERS[idx].label)}</span>
                     <NavBtn label={t(UI.next)} onClick={() => go(idx + 1)} disabled={idx === last} dir="next" />
@@ -195,7 +195,7 @@ export default function PortfolioDeck() {
                     transition={{ duration: reduce ? 0.15 : 0.45, ease: EASE }}
                     className="absolute inset-0 z-10 overflow-y-auto overscroll-contain [scrollbar-width:none]"
                 >
-                    <div className="mx-auto flex min-h-full w-full max-w-7xl items-center px-5 pb-10 pt-32 md:px-16 lg:pt-24 lg:pb-8">
+                    <div className="mx-auto flex min-h-full w-full max-w-7xl items-center px-5 pb-10 pt-32 md:px-16 xl:pt-24 lg:pb-8">
                         <Chapter id={id} t={t} lang={lang} go={go} />
                     </div>
                 </motion.div>
@@ -205,7 +205,7 @@ export default function PortfolioDeck() {
             <ScrollHint scrollRef={scrollRef} label={lang === 'es' ? 'Hay más abajo' : 'More below'} />
 
             {/* Desktop: quiet side arrows, so the bottom of the screen stays free */}
-            <div className="pointer-events-none absolute inset-y-0 left-0 right-0 z-20 hidden items-center justify-between px-4 lg:flex">
+            <div className="pointer-events-none absolute inset-y-0 left-0 right-0 z-20 hidden items-center justify-between px-4 xl:flex">
                 <span className="pointer-events-auto"><NavBtn label={t(UI.prev)} onClick={() => go(idx - 1)} disabled={idx === 0} dir="prev" round /></span>
                 <span className="pointer-events-auto"><NavBtn label={t(UI.next)} onClick={() => go(idx + 1)} disabled={idx === last} dir="next" round /></span>
             </div>
@@ -266,6 +266,7 @@ function Chapter(p: ChapterProps) {
         case 'videos': return <Videos {...p} />;
         case 'voz': return <Voice {...p} />;
         case 'automatizacion': return <Flow {...p} />;
+        case 'productos': return <Products {...p} />;
         case 'resenas': return <Reviews {...p} />;
         case 'paquetes': return <Packages {...p} />;
         default: return <Close {...p} />;
@@ -842,6 +843,474 @@ function Close({ t, lang }: ChapterProps) {
                 <a href={`${SITE_ORIGIN}${LEGAL_PATHS[lang].terms}`} target="_blank" rel="noopener" className="underline-offset-2 hover:text-white/70 hover:underline">{lang === 'es' ? 'Términos' : 'Terms'}</a>
                 <button type="button" onClick={openCookieSettings} className="underline-offset-2 hover:text-white/70 hover:underline">{lang === 'es' ? 'Tus opciones de privacidad' : 'Your privacy choices'}</button>
             </motion.p>
+        </div>
+    );
+}
+
+// ── Productos: My Loyalink + KIOSIVA ───────────────────────────────────────
+
+/** Draws a fixed-size design (w px wide) scaled to the width of its box, so small mockups keep real proportions. */
+function Scale({ w, h, children, className = '' }: { w: number; h?: number; children: React.ReactNode; className?: string }) {
+    const ref = useRef<HTMLDivElement>(null);
+    const [box, setBox] = useState({ s: 0, ch: 0 });
+    useEffect(() => {
+        const el = ref.current;
+        if (!el) return;
+        const ro = new ResizeObserver(() => setBox({ s: el.clientWidth / w, ch: el.clientHeight }));
+        ro.observe(el);
+        return () => ro.disconnect();
+    }, [w]);
+    const { s, ch } = box;
+    return (
+        <div ref={ref} className={`relative w-full overflow-hidden ${className}`} style={h ? { height: h * s } : undefined}>
+            <div className="absolute left-0 top-0 origin-top-left" style={{ width: w, height: h ?? (s ? ch / s : 0), transform: `scale(${s})`, opacity: s ? 1 : 0 }}>
+                {children}
+            </div>
+        </div>
+    );
+}
+
+function Products({ t, lang }: ChapterProps) {
+    const [tab, setTab] = useState<'loyal' | 'kiosk'>('loyal');
+    const loyal = useLoyal();
+    const swap = { initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: -12 }, transition: { duration: 0.35, ease: EASE } };
+    return (
+        // Phones: title + tabs, then the demo, then the copy. Desktop: copy on the left, demo on the right.
+        <div className="grid w-full grid-cols-1 gap-8 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_auto] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-6">
+            <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
+                <Headline lines={PRODUCTS_COPY.title[lang]} size="md" />
+                <motion.p {...rise(0.3)} className="mt-3 max-w-xl text-[15px] text-white/65 lg:[@media(max-height:800px)]:hidden">{t(PRODUCTS_COPY.sub)}</motion.p>
+                <motion.div {...rise(0.4)} className="liquid-glass mt-5 flex w-fit !rounded-full p-1" role="tablist">
+                    {([['loyal', 'My Loyalink'], ['kiosk', 'KIOSIVA']] as const).map(([k, label]) => (
+                        <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}
+                            className={`relative z-10 rounded-full px-5 py-2 text-sm font-semibold transition-colors ${tab === k ? 'text-[#00384B]' : 'text-white/70 hover:text-white'}`}>
+                            {tab === k && <motion.span layoutId="product-pill" className="absolute inset-0 -z-10 rounded-full bg-white" transition={{ type: 'spring', stiffness: 420, damping: 36 }} />}
+                            {label}
+                        </button>
+                    ))}
+                </motion.div>
+            </div>
+            <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
+                <AnimatePresence mode="wait">
+                    <motion.div key={tab} {...swap} className="mx-auto w-full lg:w-auto">
+                        {tab === 'loyal' ? <LoyalPhone t={t} lang={lang} st={loyal} /> : <KioskDevice t={t} lang={lang} />}
+                    </motion.div>
+                </AnimatePresence>
+            </div>
+            <div className="lg:col-start-1 lg:row-start-2 lg:self-start">
+                <AnimatePresence mode="wait">
+                    <motion.div key={tab} {...swap}>
+                        {tab === 'loyal' ? <LoyalCopy t={t} st={loyal} /> : <KioskCopy t={t} />}
+                    </motion.div>
+                </AnimatePresence>
+            </div>
+        </div>
+    );
+}
+
+function Points({ items, t }: { items: Record<Lang, string>[]; t: TFn }) {
+    return (
+        <ul className="mt-4 space-y-2">
+            {items.map((it, k) => (
+                <li key={k} className="flex gap-2.5 text-[15px] text-white/85"><span className="text-[#FF9C80]">✦</span>{t(it)}</li>
+            ))}
+        </ul>
+    );
+}
+
+function Seg<K extends string>({ value, options, onChange }: { value: K; options: [K, string][]; onChange: (k: K) => void }) {
+    return (
+        <div className="flex rounded-full bg-white/10 p-0.5">
+            {options.map(([k, label]) => (
+                <button key={k} onClick={() => onChange(k)} aria-pressed={value === k}
+                    className={`rounded-full px-3 py-1 text-[12.5px] font-semibold transition ${value === k ? 'bg-white text-[#00384B]' : 'text-white/70 hover:text-white'}`}>{label}</button>
+            ))}
+        </div>
+    );
+}
+
+// Stamp spots on the strip image, where My Loyalink draws them (4 columns: 2 · 3 · 3 · 2).
+const STAMP_X = [19.2, 39.8, 60.5, 81.1];
+const STAMP_Y = [22, 49.7, 77.3];
+const STAMPS: [number, number][] = [[0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [1, 1], [2, 1], [3, 1], [1, 2], [2, 2]];
+type LoyalCard = (typeof LOYAL_CARDS)[number];
+
+function StampStrip({ card, count, reward }: { card: LoyalCard; count: number; reward: string }) {
+    return (
+        <div className="relative w-full overflow-hidden" style={{ aspectRatio: card.aspect ?? '315 / 100' }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={card.strip} alt="" className="absolute inset-0 h-full w-full object-cover" draggable={false} />
+            {STAMPS.map(([c, r], k) => (
+                <span key={k} className="absolute aspect-square w-[8.6%] -translate-x-1/2 -translate-y-1/2" style={{ left: `${(card.sx ?? STAMP_X)[c]}%`, top: `${(card.sy ?? STAMP_Y)[r]}%` }}>
+                    <span className="absolute inset-0 rounded-full bg-white/80 shadow-[0_1px_3px_rgba(0,0,0,0.3)] backdrop-blur-[2px]" />
+                    <span className="absolute inset-[16%] rounded-full border border-dashed border-neutral-400/70" />
+                    <AnimatePresence>
+                        {k < count && (
+                            <motion.span key="on" initial={{ scale: 0, rotate: -40 }} animate={{ scale: 1, rotate: 0 }} exit={{ scale: 0, opacity: 0 }}
+                                transition={{ type: 'spring', stiffness: 520, damping: 18 }}
+                                className="absolute inset-[7%] grid place-items-center overflow-hidden rounded-full" style={{ background: card.stampLogo ? '#fff' : card.bg }}>
+                                {card.stampLogo
+                                    // eslint-disable-next-line @next/next/no-img-element
+                                    ? <img src={card.logo} alt="" className="h-[78%] w-[78%] rounded-full object-cover" draggable={false} />
+                                    : <svg viewBox="0 0 24 24" className="h-[62%] w-[62%]" fill="none" stroke={card.fg} strokeWidth={3.2}><path d="M5 12.5l4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" /></svg>}
+                            </motion.span>
+                        )}
+                    </AnimatePresence>
+                </span>
+            ))}
+            <AnimatePresence>
+                {count >= 10 && (
+                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ delay: 0.35 }}
+                        className="absolute inset-0 grid place-items-center bg-black/40">
+                        <motion.span initial={{ scale: 0.6 }} animate={{ scale: [0.6, 1.12, 1] }} transition={{ delay: 0.4, duration: 0.6 }}
+                            className="rounded-full px-4 py-1.5 text-[13px] font-bold shadow-lg" style={{ background: card.bg, color: card.fg }}>
+                            ★ {reward}
+                        </motion.span>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </div>
+    );
+}
+
+function QrBox({ code }: { code?: boolean }) {
+    return (
+        <div className={`grid place-items-center bg-white ${code ? 'rounded-[16px] px-4 py-4' : 'rounded-[6px] p-2'}`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/portfolio/products/qr.svg" alt="" className="h-[96px] w-[96px]" draggable={false} />
+            {code && <span className="mt-2 font-mono text-[10px] tracking-wider text-neutral-400">a1b2c3d4...</span>}
+        </div>
+    );
+}
+
+/** Apple Wallet pass, laid out like the real Rollito's pass on an iPhone. */
+function AppleCard({ card, count, t }: { card: LoyalCard; count: number; t: TFn }) {
+    const L = LOYALINK.labels;
+    const fields: [string, string][] = [[t(L.member), t(LOYALINK.member)], [t(L.stamps), `${count} / 10`], [t(L.news), card.program]];
+    return (
+        <div className="w-[280px] overflow-hidden rounded-[12px] shadow-[0_18px_40px_rgba(0,0,0,0.5)]" style={{ background: card.bg, color: card.fg }}>
+            <div className="flex items-center gap-3 px-3.5 py-2.5">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={card.logo} alt="" className={`h-9 w-9 object-cover ${card.squareLogo ? 'rounded-[3px]' : 'rounded-full'}`} draggable={false} />
+                <span className="text-[15px] font-bold">{card.program}</span>
+            </div>
+            <StampStrip card={card} count={count} reward={t(LOYALINK.reward)} />
+            <div className="flex gap-4 px-3.5 pt-2.5">
+                {fields.map(([l, v]) => (
+                    <div key={l} className="min-w-0 shrink-0 last:shrink">
+                        <div className="text-[9px] font-bold tracking-[0.06em]">{l}</div>
+                        <div className="truncate text-[12.5px]">{v}</div>
+                    </div>
+                ))}
+            </div>
+            <div className="flex justify-center pb-5 pt-10"><QrBox /></div>
+        </div>
+    );
+}
+
+/** Google Wallet pass, laid out like the real cards on Android. */
+function GoogleCard({ card, count, t }: { card: LoyalCard; count: number; t: TFn }) {
+    const L = LOYALINK.labels;
+    return (
+        <div className="w-[280px] overflow-hidden rounded-[20px] shadow-[0_18px_40px_rgba(0,0,0,0.5)]" style={{ background: card.bg, color: card.fg }}>
+            <div className="flex items-center gap-2.5 px-4 pt-3.5">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={card.logo} alt="" className="h-8 w-8 rounded-full object-cover" draggable={false} />
+                <span className="text-[13px] font-semibold">{t(L.issuer)}</span>
+            </div>
+            <div className="px-4 pt-3 text-[22px] font-bold leading-tight">{card.program}</div>
+            <div className="flex justify-between px-4 pt-2.5">
+                <div><div className="text-[11px] opacity-80">{t(L.total)}</div><div className="text-[18px] font-bold">10</div></div>
+                <div className="text-right"><div className="text-[11px] opacity-80">{t(L.done)}</div><div className="text-[18px] font-bold">{count}</div></div>
+            </div>
+            <div className="px-4 pb-4 pt-3"><QrBox code /></div>
+            <StampStrip card={card} count={count} reward={t(LOYALINK.reward)} />
+        </div>
+    );
+}
+
+function useLoyal() {
+    const [os, setOs] = useState<'ios' | 'android'>('ios');
+    const [which, setWhich] = useState<string>(LOYAL_CARDS[0].key);
+    const [count, setCount] = useState(3);
+    const [note, setNote] = useState<null | 'full' | 'near'>(null);
+    useEffect(() => {
+        if (!note) return;
+        const id = window.setTimeout(() => setNote(null), 4200);
+        return () => window.clearTimeout(id);
+    }, [note]);
+    const add = () => {
+        if (count >= 10) { setCount(0); setNote(null); return; }
+        const n = count + 1;
+        setCount(n);
+        if (n === 10) window.setTimeout(() => setNote('full'), 700);
+    };
+    const card = LOYAL_CARDS.find((c) => c.key === which)!;
+    return { os, setOs, which, setWhich, count, note, setNote, add, card };
+}
+type LoyalState = ReturnType<typeof useLoyal>;
+
+function LoyalCopy({ t, st }: { t: TFn; st: LoyalState }) {
+    return (
+        <div>
+            <h3 className="text-xl font-bold tracking-tight md:text-2xl">{t(LOYALINK.tagline)}</h3>
+            <p className="mt-2 max-w-xl text-[15px] text-white/70">{t(LOYALINK.desc)}</p>
+            <Points items={LOYALINK.points} t={t} />
+            <div className="hidden lg:block"><LoyalControls t={t} st={st} /></div>
+            <p className="mt-4 inline-flex rounded-full bg-[#FF7A59]/15 px-4 py-1.5 text-sm font-semibold text-[#FF9C80] ring-1 ring-[#FF7A59]/30">{t(LOYALINK.price)}</p>
+        </div>
+    );
+}
+
+function LoyalControls({ t, st }: { t: TFn; st: LoyalState }) {
+    const { os, setOs, which, setWhich, count, setNote, add } = st;
+    return (
+        <div className="liquid-glass mt-5 max-w-xl p-4 text-left">
+            <div className="relative z-10">
+                <div className="flex flex-wrap items-center gap-2">
+                    <span className="mr-1 rounded-full border border-white/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white/70">{t(PRODUCTS_COPY.demo)}</span>
+                    <Seg value={os} onChange={setOs} options={[['ios', 'iPhone'], ['android', 'Android']]} />
+                    <Seg value={which} onChange={(k) => { setWhich(k); setNote(null); }} options={LOYAL_CARDS.map((c) => [c.key, c.short] as [string, string])} />
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2">
+                    <button onClick={add} className="rounded-full bg-[#A7566A] px-5 py-2.5 text-sm font-semibold shadow-[0_8px_30px_rgba(167,86,106,0.45)] transition hover:bg-[#FF7A59]">
+                        {count >= 10 ? t(LOYALINK.reset) : `+ ${t(LOYALINK.add)}`}
+                    </button>
+                    <button onClick={() => setNote('near')} className="rounded-full bg-white/10 px-4 py-2.5 text-sm font-semibold text-white/85 transition hover:bg-white/20">
+                        {t(LOYALINK.near)}
+                    </button>
+                </div>
+                <p className="mt-2.5 text-xs text-white/50 lg:[@media(max-height:760px)]:hidden">{t(LOYALINK.hint)} · {t(LOYALINK.real)}</p>
+            </div>
+        </div>
+    );
+}
+
+function LoyalPhone({ t, lang, st }: { t: TFn; lang: Lang; st: LoyalState }) {
+    const { os, which, count, note, card } = st;
+    return (
+        <div className="mx-auto flex w-full flex-col items-center lg:w-fit">
+            <Phone className="h-[min(58vh,520px)] aspect-[9/18.5] lg:h-[min(64vh,560px)]">
+                    <Scale w={300} className="h-full">
+                        <div className="relative flex h-full flex-col items-center justify-center bg-black pb-6">
+                            {/* Which wallet the card lives in: icon + name, like the top of each app */}
+                            <div className="mb-4 flex w-full items-center gap-2.5 px-5">
+                                {os === 'ios' ? (
+                                    <svg viewBox="0 0 40 40" className="h-8 w-8 shrink-0" aria-hidden>
+                                        <rect width="40" height="40" rx="9" fill="#111" />
+                                        <rect x="7" y="9" width="26" height="9" rx="2.5" fill="#3D9BE9" />
+                                        <rect x="7" y="13" width="26" height="9" rx="2.5" fill="#F5B83D" />
+                                        <rect x="7" y="17" width="26" height="9" rx="2.5" fill="#F0604D" />
+                                        <path d="M7 22h9.5c1 0 1.6.6 2.2 1.3.6.8 1.3 1.2 2.3 1.2s1.7-.4 2.3-1.2c.6-.7 1.2-1.3 2.2-1.3H33v8a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z" fill="#E8E8ED" />
+                                    </svg>
+                                ) : (
+                                    <svg viewBox="0 0 40 40" className="h-8 w-8 shrink-0" aria-hidden>
+                                        <rect width="40" height="40" rx="20" fill="#fff" />
+                                        <rect x="9" y="10" width="22" height="7" rx="3" fill="#EA4335" />
+                                        <rect x="9" y="14.5" width="22" height="7" rx="3" fill="#FBBC04" />
+                                        <rect x="9" y="19" width="22" height="7" rx="3" fill="#34A853" />
+                                        <path d="M9 26.5c0-1.4 1.1-2.5 2.5-2.5H31v4a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4z" fill="#4285F4" />
+                                    </svg>
+                                )}
+                                <span className="text-[16px] font-semibold text-white">{os === 'ios' ? 'Apple Wallet' : 'Google Wallet'}</span>
+                                <span className="ml-auto rounded-full bg-white/15 px-2.5 py-0.5 text-sm tracking-widest text-white/80">{os === 'ios' ? '•••' : '⋮'}</span>
+                            </div>
+                            <AnimatePresence mode="wait">
+                                <motion.div key={os + which} initial={{ opacity: 0, y: 30, rotateX: 18 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} exit={{ opacity: 0, y: -20 }}
+                                    transition={{ duration: 0.45, ease: EASE }} style={{ transformPerspective: 900 }}>
+                                    {os === 'ios' ? <AppleCard card={card} count={count} t={t} /> : <GoogleCard card={card} count={count} t={t} />}
+                                </motion.div>
+                            </AnimatePresence>
+                            <div className="mt-4 flex gap-2" aria-hidden>
+                                {LOYAL_CARDS.map((c) => <span key={c.key} className={`h-1.5 w-1.5 rounded-full ${c.key === which ? 'bg-white' : 'bg-white/35'}`} />)}
+                            </div>
+                            <AnimatePresence>
+                                {note && (
+                                    <motion.div key={note} initial={{ y: -90, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -90, opacity: 0 }}
+                                        transition={{ type: 'spring', stiffness: 300, damping: 26 }}
+                                        className="absolute inset-x-2.5 top-9 z-10 flex gap-2.5 rounded-[18px] bg-white/90 p-3 text-black shadow-xl backdrop-blur">
+                                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                                        <img src={card.logo} alt="" className="h-9 w-9 shrink-0 rounded-[9px] object-cover" />
+                                        <span className="min-w-0 flex-1 text-[12.5px] leading-snug">
+                                            <span className="flex justify-between gap-2 font-semibold"><span>{card.program}</span><span className="font-normal text-black/45">{t(LOYALINK.now)}</span></span>
+                                            {t(note === 'full' ? LOYALINK.notifyFull : LOYALINK.notifyNear)}
+                                        </span>
+                                    </motion.div>
+                                )}
+                            </AnimatePresence>
+                        </div>
+                    </Scale>
+                </Phone>
+            <div className="w-full lg:hidden"><LoyalControls t={t} st={st} /></div>
+            <span className="sr-only" aria-live="polite">{`${count} / 10 ${lang === 'es' ? 'sellos' : 'stamps'}`}</span>
+        </div>
+    );
+}
+
+// ── KIOSIVA ────────────────────────────────────────────────────────────────
+
+const KIOSK_ORANGE = '#D9661A';
+const money = (n: number) => `$${n.toFixed(2)}`;
+const CUTLERY = 'M7 3v8a2 2 0 0 0 4 0V3M9 13v8M17 3c-2 2-2 6 0 8v10';
+
+function FoodIcon({ k }: { k: string }) {
+    const c = 'h-[68px] w-[68px] drop-shadow-[0_6px_10px_rgba(0,0,0,0.4)]';
+    if (k === 'burger') return (<svg viewBox="0 0 48 48" className={c}><path d="M8 22c0-8 7-13 16-13s16 5 16 13z" fill="#F4B860" /><rect x="7" y="24" width="34" height="5" rx="2.5" fill="#5B8C3A" /><rect x="8" y="29" width="32" height="5" rx="2" fill="#7A3B22" /><path d="M8 35h32v2a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z" fill="#F4B860" /></svg>);
+    if (k === 'tacos') return (<svg viewBox="0 0 48 48" className={c}><path d="M6 36a18 18 0 0 1 36 0z" fill="#F2C14E" /><path d="M11 33c3-7 8-10 13-10s10 3 13 10" stroke="#3E8E41" strokeWidth={4} fill="none" strokeLinecap="round" /><circle cx="19" cy="27" r="2.4" fill="#D94F4F" /><circle cx="28" cy="26" r="2.4" fill="#D94F4F" /></svg>);
+    if (k === 'salad') return (<svg viewBox="0 0 48 48" className={c}><circle cx="17" cy="22" r="7" fill="#5DBB63" /><circle cx="27" cy="19" r="7" fill="#3E9B4F" /><circle cx="33" cy="25" r="5" fill="#E2504C" /><path d="M6 26h36a18 14 0 0 1-36 0z" fill="#F5F0E6" /></svg>);
+    return (<svg viewBox="0 0 48 48" className={c}><path d="M13 10h22l-3 32H16z" fill="#FFF3B0" stroke="#fff" strokeWidth={1.5} /><path d="M14.5 20h19l-2 21H16.5z" fill="#F6D646" /><circle cx="33" cy="12" r="6" fill="#9BD45A" /><path d="M30 4l-4 14" stroke="#E2504C" strokeWidth={2} /></svg>);
+}
+
+function KioskCopy({ t }: { t: TFn }) {
+    return (
+            <div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/portfolio/products/kiosiva-horizontal-negativo.svg" alt="KIOSIVA" className="mb-4 h-7 w-auto" draggable={false} />
+                <h3 className="text-xl font-bold tracking-tight md:text-2xl">{t(KIOSIVA.tagline)}</h3>
+                <p className="mt-2 max-w-xl text-[15px] text-white/70">{t(KIOSIVA.desc)}</p>
+                <Points items={KIOSIVA.points} t={t} />
+            </div>
+    );
+}
+
+function KioskDevice({ t, lang }: { t: TFn; lang: Lang }) {
+    const [screen, setScreen] = useState<'welcome' | 'menu' | 'sent'>('welcome');
+    const [cart, setCart] = useState<Record<string, number>>({});
+    const [prices, setPrices] = useState<Record<string, number>>(() => Object.fromEntries(KIOSIVA.menu.map((m) => [m.key, m.price])));
+    const [flash, setFlash] = useState(0);
+    const [orders, setOrders] = useState<{ id: number; n: number; total: number }[]>([]);
+    const n = Object.values(cart).reduce((a, b) => a + b, 0);
+    const total = Object.entries(cart).reduce((a, [k, q]) => a + q * prices[k], 0);
+    useEffect(() => {
+        if (screen !== 'sent') return;
+        const id = window.setTimeout(() => setScreen('welcome'), 3200);
+        return () => window.clearTimeout(id);
+    }, [screen]);
+    const send = () => {
+        setOrders((o) => [{ id: 24 + o.length, n, total }, ...o]);
+        setCart({});
+        setScreen('sent');
+    };
+    const bump = (d: number) => {
+        setPrices((p) => ({ ...p, lemonade: Math.max(1, Math.round((p.lemonade + d) * 100) / 100) }));
+        setFlash((f) => f + 1);
+        setScreen((s) => (s === 'welcome' ? 'menu' : s));
+    };
+    const lemon = KIOSIVA.menu.find((m) => m.key === 'lemonade')!;
+    return (
+        <div className="w-full lg:w-[min(46vw,620px)]">
+            <div className="relative mx-auto w-full max-w-[620px]">
+                {/* Tablet in the business */}
+                <div className="rounded-[26px] border border-white/20 bg-black p-[10px] shadow-[0_30px_80px_rgba(0,0,0,0.55)]">
+                    <Scale w={640} h={430} className="rounded-[17px]">
+                        <div className="relative h-[430px] w-[640px] overflow-hidden bg-[#0f0f10] text-white">
+                            <AnimatePresence mode="wait">
+                                {screen === 'welcome' && (
+                                    <motion.button key="w" onClick={() => setScreen('menu')} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, scale: 1.04 }} transition={{ duration: 0.35 }}
+                                        className="absolute inset-0 flex flex-col items-center justify-center bg-[radial-gradient(ellipse_at_30%_20%,#5a2a10,transparent_60%),radial-gradient(ellipse_at_80%_90%,#3b1a0a,transparent_55%)] text-center">
+                                        <span className="grid h-20 w-20 place-items-center rounded-full bg-white">
+                                            <svg viewBox="0 0 24 24" className="h-10 w-10" fill="none" stroke={KIOSK_ORANGE} strokeWidth={2}><path d={CUTLERY} strokeLinecap="round" strokeLinejoin="round" /></svg>
+                                        </span>
+                                        <span className="mt-5 text-[40px] font-semibold tracking-tight">{t(KIOSIVA.business)}</span>
+                                        <span className="mt-1 text-[16px] text-white/70">{t(KIOSIVA.welcomeSub)}</span>
+                                        <motion.span animate={{ scale: [1, 1.05, 1] }} transition={{ duration: 1.8, repeat: Infinity }}
+                                            className="mt-7 rounded-full px-9 py-3.5 text-[18px] font-bold" style={{ background: KIOSK_ORANGE }}>{t(KIOSIVA.start)}</motion.span>
+                                    </motion.button>
+                                )}
+                                {screen === 'menu' && (
+                                    <motion.div key="m" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.35 }} className="absolute inset-0 flex flex-col">
+                                        <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
+                                            <span className="flex items-center gap-2.5 text-[18px] font-medium">
+                                                <span className="grid h-8 w-8 place-items-center rounded-full bg-white"><svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke={KIOSK_ORANGE} strokeWidth={2.4}><path d={CUTLERY} strokeLinecap="round" /></svg></span>
+                                                {t(KIOSIVA.business)}
+                                            </span>
+                                            <span className="flex items-center gap-2">
+                                                <span className="flex overflow-hidden rounded-lg border border-white/15 text-[12px] font-bold"><span className="bg-white px-2.5 py-1 text-black">{lang.toUpperCase()}</span><span className="px-2.5 py-1 text-white/50">{lang === 'es' ? 'EN' : 'ES'}</span></span>
+                                                <motion.span key={n} animate={{ scale: n ? [1, 1.15, 1] : 1 }} className="flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-[13px] font-bold">
+                                                    ♡ {t(KIOSIVA.selection)}{n > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full px-1 text-[11px]" style={{ background: KIOSK_ORANGE }}>{n}</span>}
+                                                </motion.span>
+                                            </span>
+                                        </div>
+                                        <div className="grid flex-1 grid-cols-4 gap-3 p-4">
+                                            {KIOSIVA.menu.map((m) => (
+                                                <button key={m.key} onClick={() => setCart((c) => ({ ...c, [m.key]: (c[m.key] ?? 0) + 1 }))}
+                                                    className="group flex flex-col overflow-hidden rounded-2xl bg-[#1b1b1d] text-left ring-1 ring-white/10 transition active:scale-95">
+                                                    <span className="grid h-[120px] place-items-center" style={{ background: `radial-gradient(circle at 50% 40%, ${m.color}55, ${m.color}18)` }}>
+                                                        <span className="transition group-hover:scale-110"><FoodIcon k={m.key} /></span>
+                                                    </span>
+                                                    <span className="flex flex-1 flex-col p-3">
+                                                        <span className="text-[14px] font-semibold leading-tight">{t(m.name)}</span>
+                                                        <span className="mt-auto flex items-center justify-between pt-2">
+                                                            <motion.span key={m.key === 'lemonade' ? flash : 0} initial={m.key === 'lemonade' && flash ? { color: '#FFC83D', scale: 1.25 } : false}
+                                                                animate={{ color: '#ffffff', scale: 1 }} transition={{ duration: 0.9 }} className="text-[15px] font-bold">{money(prices[m.key])}</motion.span>
+                                                            <span className="grid h-7 w-7 place-items-center rounded-full text-[14px] font-bold" style={{ background: KIOSK_ORANGE }}>{cart[m.key] ? cart[m.key] : '+'}</span>
+                                                        </span>
+                                                    </span>
+                                                </button>
+                                            ))}
+                                        </div>
+                                        <AnimatePresence>
+                                            {n > 0 && (
+                                                <motion.div initial={{ y: 70 }} animate={{ y: 0 }} exit={{ y: 70 }} className="flex items-center justify-between border-t border-white/10 bg-[#161617] px-5 py-3">
+                                                    <span className="text-[15px] text-white/80">{n} {t(KIOSIVA.items)} · <b className="text-white">{money(total)}</b></span>
+                                                    <button onClick={send} className="rounded-full px-6 py-2.5 text-[15px] font-bold" style={{ background: KIOSK_ORANGE }}>{t(KIOSIVA.send)} →</button>
+                                                </motion.div>
+                                            )}
+                                        </AnimatePresence>
+                                    </motion.div>
+                                )}
+                                {screen === 'sent' && (
+                                    <motion.div key="s" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                        <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 15 }}
+                                            className="grid h-24 w-24 place-items-center rounded-full bg-[#14B886]">
+                                            <svg viewBox="0 0 24 24" className="h-12 w-12" fill="none" stroke="#fff" strokeWidth={3}><motion.path d="M5 12.5l4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.25, duration: 0.5 }} /></svg>
+                                        </motion.span>
+                                        <span className="mt-5 text-[28px] font-semibold">{t(KIOSIVA.sent)}</span>
+                                        <span className="mt-1 text-[16px] text-white/60">{t(KIOSIVA.sentSub)}</span>
+                                    </motion.div>
+                                )}
+                            </AnimatePresence>
+                        </div>
+                    </Scale>
+                </div>
+                {/* Owner dashboard, in KIOSIVA's own colors: a strip under the tablet so it never covers the screen */}
+                <div className="relative z-10 mx-auto -mt-3 grid w-[94%] gap-3 rounded-2xl bg-[#F4F8F5] p-3.5 text-[#0E3B2E] shadow-[0_20px_50px_rgba(0,0,0,0.5)] sm:grid-cols-[1.15fr_1fr] sm:gap-4">
+                    <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src="/portfolio/products/kiosiva-horizontal.svg" alt="KIOSIVA" className="h-4 w-auto" draggable={false} />
+                            <span className="text-[11px] font-semibold text-[#4C5E57]">· {t(KIOSIVA.panel)}</span>
+                            <span className="ml-auto flex items-center gap-1.5 text-[12px] font-semibold">
+                                {t(KIOSIVA.orders)}
+                                <motion.span key={orders.length} animate={{ scale: orders.length ? [1, 1.4, 1] : 1 }} className="grid h-5 min-w-5 place-items-center rounded-full bg-[#14B886] px-1 text-[11px] font-bold text-white">{orders.length}</motion.span>
+                            </span>
+                        </div>
+                        <div className="mt-2 min-h-[30px]">
+                            {orders.length === 0 && <p className="text-[12px] leading-snug text-[#4C5E57]">{t(KIOSIVA.noOrders)}</p>}
+                            <AnimatePresence initial={false} mode="popLayout">
+                                {orders.slice(0, 1).map((o) => (
+                                    <motion.div key={o.id} initial={{ opacity: 0, y: -14, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10 }}
+                                        className="flex items-center justify-between rounded-lg bg-white px-2.5 py-1.5 text-[12px] ring-1 ring-[#14B886]/40">
+                                        <span className="font-semibold">{t(KIOSIVA.order)} #{String(o.id).padStart(3, '0')}</span>
+                                        <span className="text-[#4C5E57]">{o.n} {t(KIOSIVA.items)} · {money(o.total)}</span>
+                                    </motion.div>
+                                ))}
+                            </AnimatePresence>
+                        </div>
+                    </div>
+                    <div className="min-w-0 border-t border-[#CFE6DC] pt-2.5 sm:border-l sm:border-t-0 sm:pl-4 sm:pt-0">
+                        <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[#4C5E57]">{t(KIOSIVA.editPrice)}</p>
+                        <div className="mt-1.5 flex items-center justify-between">
+                            <span className="text-[13px] font-semibold">{t(lemon.name)}</span>
+                            <span className="flex items-center gap-1.5">
+                                <button onClick={() => bump(-0.25)} aria-label="−0.25" className="grid h-7 w-7 place-items-center rounded-full bg-white font-bold ring-1 ring-[#CFE6DC] hover:bg-[#FFC83D]">−</button>
+                                <span className="w-12 text-center text-[13px] font-bold">{money(prices.lemonade)}</span>
+                                <button onClick={() => bump(0.25)} aria-label="+0.25" className="grid h-7 w-7 place-items-center rounded-full bg-white font-bold ring-1 ring-[#CFE6DC] hover:bg-[#FFC83D]">+</button>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     );
 }

@@ -16,6 +16,7 @@ export const CHAPTERS: { id: string; label: T }[] = [
     { id: 'videos', label: { es: 'Videos', en: 'Videos' } },
     { id: 'voz', label: { es: 'Agente de voz', en: 'Voice agent' } },
     { id: 'automatizacion', label: { es: 'Automatización', en: 'Automation' } },
+    { id: 'productos', label: { es: 'Productos', en: 'Products' } },
     { id: 'resenas', label: { es: 'Reseñas', en: 'Reviews' } },
     { id: 'paquetes', label: { es: 'Paquetes', en: 'Packages' } },
     { id: 'siguiente', label: { es: 'Siguiente paso', en: 'Next step' } },
@@ -269,4 +270,89 @@ export const CLOSE = {
     whatsapp: { es: 'Escribir por WhatsApp', en: 'Message on WhatsApp' },
     email: { es: 'Escribir por email', en: 'Send an email' },
     sign: { es: 'Lisandro Orellana · Fundador, Xtek AI', en: 'Lisandro Orellana · Founder, Xtek AI' },
+};
+
+// ── Our own digital products (chapter "productos") ─────────────────────────
+// Cards are rebuilt from the real My Loyalink passes (Rollito's, C&G Nails Studio and Casa Yanu) so the stamps can fill
+// live. The only price shown in the deck besides packages: My Loyalink "from $29/month" (owner rule).
+export const PRODUCTS_COPY = {
+    title: { es: ['Apps propias,', 'listas para usar'], en: ['Our own apps,', 'ready to use'] },
+    sub: {
+        es: 'Además del trabajo a medida, tenemos productos digitales que tu negocio puede usar desde ya, sin construir nada.',
+        en: 'Besides custom work, we run our own digital products your business can start using right away, without building anything.',
+    },
+    demo: { es: 'Demo interactiva', en: 'Interactive demo' },
+};
+
+export const LOYALINK = {
+    tagline: { es: 'Tu tarjeta de lealtad, en la cartera del celular', en: 'Your loyalty card, in their phone wallet' },
+    desc: {
+        es: 'Tus clientes guardan tu tarjeta, con tu logo y tus colores, en Apple Wallet o Google Wallet. No tienen que bajar ninguna app ni cargar tarjetas de papel.',
+        en: 'Your customers save your card, with your logo and colors, to Apple Wallet or Google Wallet. No app to download, no paper card to lose.',
+    },
+    points: [
+        { es: 'Sellos y premios automáticos: cada visita suma, y al completar llega el premio.', en: 'Automatic stamps and rewards: every visit counts, and the reward arrives when the card is full.' },
+        { es: 'Avisos en el celular cuando tu cliente pasa cerca de tu negocio.', en: 'Phone alerts when your customer is near your business.' },
+        { es: 'Un panel con estadísticas y accesos para tu equipo.', en: 'One dashboard with analytics and access for your team.' },
+    ],
+    price: { es: 'Desde $29/mes · 14 días gratis, sin tarjeta de crédito', en: 'From $29/month · 14-day free trial, no credit card' },
+    real: { es: 'Tarjetas reales hechas con My Loyalink', en: 'Real cards made with My Loyalink' },
+    add: { es: 'Sumar un sello', en: 'Add a stamp' },
+    near: { es: 'Pasar cerca del negocio', en: 'Walk past the business' },
+    reset: { es: 'Empezar de nuevo', en: 'Start over' },
+    hint: { es: 'Toca “Sumar un sello”, como en una visita real.', en: 'Tap “Add a stamp”, like a real visit.' },
+    reward: { es: '¡Premio desbloqueado!', en: 'Reward unlocked!' },
+    notifyFull: { es: 'Completaste tus 10 sellos. Tu premio te espera en la próxima visita.', en: 'You completed your 10 stamps. Your reward is waiting on your next visit.' },
+    notifyNear: { es: 'Estás cerca. Pasa hoy y suma otro sello a tu tarjeta.', en: "You're nearby. Stop by today and add another stamp." },
+    now: { es: 'ahora', en: 'now' },
+    member: { es: 'Tu cliente', en: 'Your customer' },
+    labels: {
+        member: { es: 'MIEMBRO', en: 'MEMBER' }, stamps: { es: 'SELLOS', en: 'STAMPS' }, news: { es: 'ANUNCIO', en: 'ANNOUNCEMENT' },
+        total: { es: 'Sellos totales', en: 'Total Stamps' }, done: { es: 'Sellos completados', en: 'Completed Stamps' }, issuer: { es: 'Nombre del negocio', en: 'Business Name' },
+    },
+};
+
+// Optional per card: strip aspect and stamp spots (% of the strip) when they differ from the default layout,
+// stampLogo = a full stamp shows the business logo (as on the real pass), squareLogo = square logo in the header.
+export const LOYAL_CARDS: {
+    key: string; program: string; short: string; bg: string; fg: string; logo: string; strip: string;
+    aspect?: string; sx?: number[]; sy?: number[]; stampLogo?: boolean; squareLogo?: boolean;
+}[] = [
+    { key: 'rollitos', program: "Rollito's Rewards", short: "Rollito's", bg: '#7EE6F2', fg: '#0a0a0a', logo: '/portfolio/products/rollitos-logo.png', strip: '/portfolio/products/rollitos-strip.jpg' },
+    { key: 'cg', program: 'C&G Nails Studio', short: 'C&G Nails', bg: '#ECCE6E', fg: '#111111', logo: '/portfolio/products/cg-logo.png', strip: '/portfolio/products/cg-strip.jpg',
+      aspect: '658 / 253', sx: [13.5, 37.8, 62, 86.3], sy: [23.3, 49.4, 76.3], stampLogo: true, squareLogo: true },
+    { key: 'yanu', program: 'Casa Yanu', short: 'Casa Yanu', bg: '#154403', fg: '#ffffff', logo: '/portfolio/products/yanu-logo.png', strip: '/portfolio/products/yanu-strip.jpg' },
+];
+
+export const KIOSIVA = {
+    tagline: { es: 'Tu menú en una pantalla que tus clientes tocan', en: 'Your menu on a screen your customers tap' },
+    desc: {
+        es: 'Como en los restaurantes de comida rápida: el cliente llega, toca la pantalla, elige y pide desde ahí. El pedido llega directo a cocina o al encargado, y todo queda registrado.',
+        en: 'Like at fast-food restaurants: customers walk in, tap the screen, choose and order right there. The order goes straight to the kitchen or the manager, and everything is recorded.',
+    },
+    points: [
+        { es: 'Funciona en un iPad o en una pantalla grande dentro de tu local.', en: 'Runs on an iPad or a big screen inside your business.' },
+        { es: 'Cambias precios, fotos y productos desde tu panel, al momento. Se acabó mandar a imprimir menús.', en: 'Change prices, photos and products from your dashboard, instantly. No more reprinting menus.' },
+        { es: 'Cada pedido queda guardado en tu panel, con su historial.', en: 'Every order is saved in your dashboard, with its history.' },
+        { es: 'Sirve para restaurantes y también para otros negocios, como estudios de tatuaje.', en: 'Works for restaurants and other businesses too, like tattoo studios.' },
+    ],
+    business: { es: 'Tu restaurante', en: 'Your restaurant' },
+    welcomeSub: { es: 'Pide aquí, sin hacer fila', en: 'Order here, no line' },
+    start: { es: 'Toca para empezar', en: 'Tap to start' },
+    selection: { es: 'Mi selección', en: 'My selection' },
+    send: { es: 'Enviar pedido', en: 'Send order' },
+    sent: { es: '¡Listo! Tu pedido llegó a cocina', en: 'Done! Your order reached the kitchen' },
+    sentSub: { es: 'Te llamamos cuando esté listo.', en: "We'll call you when it's ready." },
+    panel: { es: 'Tu panel', en: 'Your dashboard' },
+    orders: { es: 'Pedidos nuevos', en: 'New orders' },
+    noOrders: { es: 'Haz un pedido en la pantalla y míralo llegar aquí.', en: 'Place an order on the screen and watch it land here.' },
+    order: { es: 'Pedido', en: 'Order' },
+    items: { es: 'artículos', en: 'items' },
+    editPrice: { es: 'Cambia un precio y mira la pantalla', en: 'Change a price and watch the screen' },
+    menu: [
+        { key: 'burger', name: { es: 'Hamburguesa clásica', en: 'Classic burger' }, price: 9.5, color: '#E8833A' },
+        { key: 'tacos', name: { es: 'Tacos al pastor', en: 'Al pastor tacos' }, price: 8, color: '#D94F4F' },
+        { key: 'salad', name: { es: 'Ensalada fresca', en: 'Fresh salad' }, price: 7.25, color: '#3FA66B' },
+        { key: 'lemonade', name: { es: 'Limonada', en: 'Lemonade' }, price: 3, color: '#E9C23A' },
+    ],
 };
