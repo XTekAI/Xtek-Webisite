@@ -119,7 +119,7 @@ export const VOICE_COPY = {
         en: 'It takes calls, answers questions and books appointments at any hour, in English or Spanish, under your business name.',
     },
     cta: { es: 'Escúchalo ahora', en: 'Hear it now' },
-    playing: { es: 'Reproduciendo…', en: 'Playing…' },
+    playing: { es: 'Reproduciendo', en: 'Playing' },
     note: {
         es: 'Muestra de audio de 10 segundos. No es una conversación en vivo: tu agente real conversa, responde y agenda.',
         en: 'A 10-second audio sample, not a live conversation: your real agent talks, answers and books.',

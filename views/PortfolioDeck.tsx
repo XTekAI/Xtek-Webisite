@@ -627,10 +627,10 @@ function Voice({ t, lang }: ChapterProps) {
                 <motion.span className="absolute h-[58%] w-[58%] rounded-full bg-[conic-gradient(from_0deg,#057BA3,#A7566A,#FF7A59,#057BA3)] blur-2xl"
                     animate={{ rotate: 360, scale: playing ? 1.15 : 1 }} transition={{ rotate: { duration: playing ? 5 : 14, repeat: Infinity, ease: 'linear' }, scale: { duration: 0.6 } }} />
                 <button onClick={toggle} aria-pressed={playing}
-                    className="relative grid h-[46%] w-[46%] place-items-center rounded-full bg-[#00384B] text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_20px_60px_rgba(0,0,0,0.5)] ring-1 ring-white/25 transition hover:scale-105">
-                    <span>
+                    className="relative grid h-[58%] w-[58%] place-items-center rounded-full bg-[#00384B] sm:h-[46%] sm:w-[46%] text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_20px_60px_rgba(0,0,0,0.5)] ring-1 ring-white/25 transition hover:scale-105">
+                    <span className="flex w-full min-w-0 flex-col items-center justify-center">
                         {playing ? (
-                            <span className="mx-auto flex h-9 items-center justify-center gap-[3px]">
+                            <span className="flex h-9 items-center justify-center gap-[3px]">
                                 {[0, 1, 2, 3, 4, 5, 6].map((k) => (
                                     <motion.span key={k} className="w-[4px] rounded-full bg-[#FF9C80]"
                                         animate={{ height: [8, 30 - (k % 3) * 6, 12, 26, 8] }}
@@ -638,9 +638,9 @@ function Voice({ t, lang }: ChapterProps) {
                                 ))}
                             </span>
                         ) : (
-                            <svg viewBox="0 0 24 24" className="mx-auto h-9 w-9 text-[#FF9C80]" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg>
+                            <svg viewBox="0 0 24 24" className="h-9 w-9 translate-x-[2px] text-[#FF9C80]" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg>
                         )}
-                        <span className="mt-2 block px-3 text-sm font-semibold leading-tight">{playing ? t(VOICE_COPY.playing) : t(VOICE_COPY.cta)}</span>
+                        <span className="mt-1.5 block w-full px-2 text-center text-[11.5px] font-semibold leading-tight sm:text-sm">{playing ? t(VOICE_COPY.playing) : t(VOICE_COPY.cta)}</span>
                     </span>
                 </button>
             </motion.div>
