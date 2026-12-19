@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useSelectedLayoutSegment } from 'next/navigation';
 import { useLanguage } from '../context/LanguageContext';
 import { AUDIT_PATHS } from '../content/audit-landing';
 import Header from './Header';
@@ -13,6 +13,12 @@ import AuditLegalShell from './AuditLegalShell';
 const LayoutShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const { isLandingMode } = useLanguage();
     const pathname = usePathname();
+    // On portfolio.xtekai.com the URL is "/" (rewritten to /portfolio in proxy.ts): the route segment,
+    // not the URL, says which page is showing.
+    const segment = useSelectedLayoutSegment();
+
+    // The sales presentation is a closed deck: no site header, footer or links out.
+    if (segment === 'portfolio' || pathname.startsWith('/portfolio')) return <>{children}</>;
 
     // The Meta Ads landing pages (and landing.xtekai.com, which renders the same page) bring their own
     // header and footer: no site navigation, one action.
