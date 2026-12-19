@@ -11,7 +11,7 @@
 export const GA_ID = 'G-29BT1LZTS0';
 
 /** The only hosts whose visits count in the GA4 reports. */
-const PRODUCTION_HOSTS = ['www.xtekai.com', 'xtekai.com', 'landing.xtekai.com'];
+const PRODUCTION_HOSTS = ['www.xtekai.com', 'xtekai.com', 'landing.xtekai.com', 'blog.xtekai.com'];
 
 type GtagParams = Record<string, string | number | boolean | undefined>;
 
