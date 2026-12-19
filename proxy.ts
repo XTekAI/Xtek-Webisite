@@ -12,6 +12,12 @@ const MAIN_HOSTS = new Set(['xtekai.com', 'www.xtekai.com']);
 const LANDING_HOSTS = new Set(['landing.xtekai.com', 'landing.localhost']);
 const LANDING_ORIGIN = 'https://landing.xtekai.com';
 
+// The sales presentation lives only on portfolio.xtekai.com, at its root, and has no way out: any other
+// path on that host goes back to the root. On the main site, /portfolio is sent to the subdomain.
+const PORTFOLIO_HOSTS = new Set(['portfolio.xtekai.com', 'portfolio.localhost']);
+const PORTFOLIO_ORIGIN = 'https://portfolio.xtekai.com';
+const PORTFOLIO_PATH = '/portfolio';
+
 // The main site's legal pages, in both languages; the landing serves each one under /legal (same path).
 const LEGAL = ['/privacy', '/terms', '/sms-terms', '/es/privacidad', '/es/terminos', '/es/terminos-sms'];
 const LANDING_PAGES = new Set(['/', '/free-audit', '/auditoria-gratis', ...LEGAL.map((p) => `/legal${p}`)]);
@@ -28,7 +34,18 @@ export function proxy(request: NextRequest) {
         if (path === '/free-audit' || path === '/auditoria-gratis' || path.startsWith('/legal/')) {
             return NextResponse.redirect(`${LANDING_ORIGIN}${path}${search}`, 307);
         }
+        if (path === PORTFOLIO_PATH) return NextResponse.redirect(`${PORTFOLIO_ORIGIN}/${search}`, 307);
         return markdownOrNext(request, pathname, search);
+    }
+
+    if (PORTFOLIO_HOSTS.has(hostname)) {
+        if (path !== '/') {
+            const proto = request.headers.get('x-forwarded-proto') ?? request.nextUrl.protocol.replace(':', '');
+            return NextResponse.redirect(`${proto}://${host}/${search}`, 307);
+        }
+        const url = request.nextUrl.clone();
+        url.pathname = PORTFOLIO_PATH;
+        return NextResponse.rewrite(url);
     }
 
     if (LANDING_HOSTS.has(hostname)) {

@@ -120,7 +120,10 @@ const CookieConsent: React.FC = () => {
             <h2 id="cookie-consent-title" className="text-lg font-bold text-white mb-2">{copy.title}</h2>
             <p className="text-sm text-white/75 leading-relaxed mb-4">
                 {OPT_OUT ? copy.bodyOptOut : copy.bodyOptIn}{' '}
-                <Link href="/privacy#cookies" className="underline underline-offset-2 text-white hover:text-white/80">{copy.policy}</Link>.
+                {typeof window !== 'undefined' && window.location.hostname.startsWith('portfolio.')
+                    // The portfolio deck has no other pages: open the policy on the main site, in a new tab.
+                    ? <a href="https://www.xtekai.com/privacy#cookies" target="_blank" rel="noopener" className="underline underline-offset-2 text-white hover:text-white/80">{copy.policy}</a>
+                    : <Link href="/privacy#cookies" className="underline underline-offset-2 text-white hover:text-white/80">{copy.policy}</Link>}.
             </p>
 
             {customize && (
