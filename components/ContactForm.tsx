@@ -11,6 +11,7 @@ import Honeypot from './Honeypot';
 import TurnstileWidget, { type TurnstileWidgetHandle } from './TurnstileWidget';
 import { buildConsentRecord, emptyConsent, hasRequiredConsent, type ContactConsent } from '../lib/contactConsent';
 import { submitLead } from '../lib/submitLead';
+import { trackEvent } from '../lib/analytics';
 import { CONTACT } from '../lib/seo';
 
 // The contact form is a 5-step wizard: about you -> industry -> challenges -> readiness -> contact + consent.
@@ -20,6 +21,8 @@ import { CONTACT } from '../lib/seo';
 
 const TOTAL_STEPS = 5;
 const AUTO_ADVANCE_MS = 220;
+// GA4: the name of each step (codes only — never what the visitor typed).
+const STEP_NAMES = ['about_you', 'industry', 'challenges', 'readiness', 'contact'] as const;
 
 type Option = { value: string; label: string };
 
@@ -102,12 +105,23 @@ const ContactForm: React.FC<{ source?: 'contact_form' | 'landing_contact_form' }
   const turnstileRef = useRef<TurnstileWidgetHandle>(null);
   const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const topRef = useRef<HTMLDivElement>(null);
+  // GA4: each step is reported once per form fill (going back and forward doesn't repeat it), the lead once per submission.
+  const formId = source === 'contact_form' ? 'contact_form_main' : 'contact_form_landing';
+  const stepsTracked = useRef(new Set<number>());
+  const leadTracked = useRef(false);
+  const trackStep = (s: number) => {
+    if (stepsTracked.current.has(s)) return;
+    stepsTracked.current.add(s);
+    trackEvent('form_step_complete', { form_id: formId, step_number: s + 1, step_name: STEP_NAMES[s], site_language: lang });
+  };
 
   useEffect(() => () => { if (advanceTimer.current) clearTimeout(advanceTimer.current); }, []);
 
   const goTo = (next: number) => {
     setError('');
     setInteracted(true);
+    // Moving forward means the current step was completed (also covers the auto-advance on single-choice steps).
+    if (next > step) trackStep(step);
     setStep(next);
     // Keep the top of the card in view when the content height changes between steps.
     requestAnimationFrame(() => {
@@ -230,6 +244,12 @@ const ContactForm: React.FC<{ source?: 'contact_form' | 'landing_contact_form' }
 
     if (ok) {
       setSubmitted(true);
+      // GA4 conversion: only after /api/lead confirmed the lead (Turnstile passed, n8n accepted it).
+      trackStep(TOTAL_STEPS - 1);
+      if (!leadTracked.current) {
+        leadTracked.current = true;
+        trackEvent('generate_lead', { form_id: formId, site_language: lang, interests: challenges.join(','), value: 1, currency: 'USD' });
+      }
     } else {
       alert(t.contact.submit_error);
       turnstileRef.current?.reset();
@@ -239,6 +259,9 @@ const ContactForm: React.FC<{ source?: 'contact_form' | 'landing_contact_form' }
   const reset = () => {
     setSubmitted(false);
     setStep(0);
+    // "Send another" is a new form fill: its steps and its lead count again.
+    stepsTracked.current = new Set();
+    leadTracked.current = false;
     setName(''); setBusinessName(''); setIndustry(''); setIndustryOther('');
     setChallenges([]); setChallengeOther(''); setReadiness('');
     setEmail(''); setPhone(''); setPhoneCountry(DEFAULT_PHONE_COUNTRY); setPreferredLanguage(lang);

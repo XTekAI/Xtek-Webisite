@@ -10,6 +10,7 @@ import TurnstileWidget, { type TurnstileWidgetHandle } from './TurnstileWidget';
 import { DEFAULT_PHONE_COUNTRY, isValidEmail, isValidPersonName, isValidPhone, sanitizePersonName, toE164 } from '../lib/formValidation';
 import { buildConsentRecord, emptyConsent, hasRequiredConsent, type ContactConsent } from '../lib/contactConsent';
 import { submitLead } from '../lib/submitLead';
+import { trackEvent } from '../lib/analytics';
 import { CONTACT } from '../lib/seo';
 import { AUDIT_COPY, AUDIT_LEGAL, AUDIT_PATHS, type AuditLang } from '../content/audit-landing';
 
@@ -19,6 +20,9 @@ import { AUDIT_COPY, AUDIT_LEGAL, AUDIT_PATHS, type AuditLang } from '../content
 // 'meta_ads_audit' so the CRM tells these leads apart from the main site's; goals go in `description` / `challenges`.
 
 const TOTAL = 4;
+// GA4: form_id and the name of each step (codes only — never what the visitor typed).
+const FORM_ID = 'audit_form_landing';
+const STEP_NAMES = ['goals', 'business', 'contact', 'consent'] as const;
 const EASE = [0.32, 0.72, 0, 1] as const;
 const input =
     'w-full bg-white/[0.06] border border-white/10 rounded-2xl px-4 py-4 text-base text-white placeholder:text-white/30 outline-none transition-[border-color,background-color] duration-300 focus:border-accent/70 focus:bg-white/[0.09]';
@@ -72,6 +76,14 @@ const AuditLeadForm: React.FC<{ lang: AuditLang; id?: string }> = ({ lang, id })
     const [done, setDone] = useState(false);
     const turnstile = useRef<TurnstileWidgetHandle>(null);
     const top = useRef<HTMLDivElement>(null);
+    // Each step is reported once, even if the visitor goes back and forward again; the lead once per form.
+    const stepsTracked = useRef(new Set<number>());
+    const leadTracked = useRef(false);
+    const trackStep = (s: number) => {
+        if (stepsTracked.current.has(s)) return;
+        stepsTracked.current.add(s);
+        trackEvent('form_step_complete', { form_id: FORM_ID, step_number: s + 1, step_name: STEP_NAMES[s], site_language: lang });
+    };
     const goTo = (next: number) => {
         setError('');
         setInteracted(true);
@@ -103,6 +115,7 @@ const AuditLeadForm: React.FC<{ lang: AuditLang; id?: string }> = ({ lang, id })
     const next = () => {
         const message = stepError(step);
         if (message) return setError(message);
+        trackStep(step);
         goTo(step + 1);
     };
 
@@ -145,6 +158,12 @@ const AuditLeadForm: React.FC<{ lang: AuditLang; id?: string }> = ({ lang, id })
         setSending(false);
         if (ok) {
             setDone(true);
+            // GA4 conversion: only after /api/lead confirmed the lead (Turnstile passed, n8n accepted it).
+            trackStep(TOTAL - 1);
+            if (!leadTracked.current) {
+                leadTracked.current = true;
+                trackEvent('generate_lead', { form_id: FORM_ID, site_language: lang, interests: goals.join(','), value: 1, currency: 'USD' });
+            }
             try {
                 window.fbq?.('track', 'Lead', { content_name: 'free_audit', content_category: lang });
             } catch {
